@@ -296,7 +296,7 @@ The following describes the capabilities offered by Gemini Code Assist in suppor
 
 Save the screenshot as:
 
-`level-1/assets/ai-tools-comparison.png`
+`assets/ai-tools-comparison.png`
 
 ![AI Coding Tools Landscape Screenshot](./assets/ai-tools-comparison.png)
 
