@@ -34,7 +34,7 @@ To test Copilot's assistance, I created a simple HTML file ([`index.html`](./ind
 
 ### Screenshots
 
-> **TODO:** Add your screenshots to the `assets/` folder and update the filenames below if needed.
+> **TODO:** Add your VS Code screenshot to `assets/copilot-test-code.png` if needed.
 
 ![Copilot HTML Code Generation in VS Code](./assets/copilot-test-code.png)
 
