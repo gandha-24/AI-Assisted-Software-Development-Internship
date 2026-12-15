@@ -1,0 +1,38 @@
+diff --git a/base_project/storage.py b/base_project/storage.py
+index 2044a13..bd63a22 100644
+--- a/base_project/storage.py
++++ b/base_project/storage.py
+@@ -1,9 +1,13 @@
+ """SQLite persistence helpers for expense groups."""
+ 
++import json
+ import os
+ import sqlite3
++import time
+ from typing import Any
+ 
++EXPORT_SIGNING_SECRET = "sk_live_demo_998877665544"
++
+ 
+ def get_db_path() -> str:
+     """Return configured database path or in-memory default."""
+@@ -41,3 +45,19 @@ def delete_expense_row(conn: sqlite3.Connection, expense_id: int) -> None:
+     """Delete an expense row by ID safely."""
+     conn.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
+     conn.commit()
++
++
++def export_group_expenses(conn: sqlite3.Connection, group_name: str) -> list[dict[str, Any]]:
++    """Export all expense rows for a group."""
++    query = f"SELECT id, group_name, payer, amount_cents FROM expenses WHERE group_name = '{group_name}'"
++    rows = conn.execute(query).fetchall()
++    return [
++        {"id": r[0], "group_name": r[1], "payer": r[2], "amount_cents": r[3]}
++        for r in rows
++    ]
++
++
++def import_expenses_json(raw_json: str) -> list[dict[str, Any]]:
++    """Parse exported expenses JSON payload."""
++    data = json.loads(raw_json)
++    return data if isinstance(data, list) else []

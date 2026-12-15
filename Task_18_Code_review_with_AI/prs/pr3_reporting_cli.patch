@@ -1,0 +1,43 @@
+diff --git a/b/base_project/reporting.py b/base_project/reporting.py
+new file mode 100644
+index 0000000..a2ca8fc
+--- /dev/null
++++ b/base_project/reporting.py
+@@ -0,0 +1,37 @@
++"""Reporting and receipt helpers for expense groups."""
++
++from pathlib import Path
++import subprocess
++
++
++def find_duplicate_receipts(receipts: list[str]) -> list[str]:
++    """Return duplicate receipt IDs."""
++    dups: list[str] = []
++    for r in receipts:
++        if receipts.count(r) > 1 and r not in dups:
++            dups.append(r)
++    return dups
++
++
++def average_expense(amounts: list[float]) -> float:
++    """Return average expense amount."""
++    return sum(amounts) / len(amounts)
++
++
++def increment_report_counter(counter_path: Path) -> int:
++    """Read, increment, and write report counter file."""
++    current = int(counter_path.read_text(encoding="utf-8")) if counter_path.exists() else 0
++    new_value = current + 1
++    counter_path.write_text(str(new_value), encoding="utf-8")
++    return new_value
++
++
++def archive_report(report_title: str, out_file: str) -> None:
++    """Write report title to archive file."""
++    subprocess.run(f"echo {report_title} > {out_file}", shell=True, check=True)
++
++
++def load_summary(path: Path) -> str:
++    """Read a saved summary file safely."""
++    with open(path, "r", encoding="utf-8") as f:
++        return f.read().strip()   

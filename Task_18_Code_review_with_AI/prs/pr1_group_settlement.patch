@@ -1,0 +1,56 @@
+diff --git a/base_project/splitter.py b/base_project/splitter.py
+index 8396d9d..0d81d47 100644
+--- a/base_project/splitter.py
++++ b/base_project/splitter.py
+@@ -19,31 +19,38 @@ def add_expense(
+     payer: str,
+     amount: float,
+     description: str = "",
++    tags: list[str] = [],
+ ) -> dict[str, Any]:
+     """Record a shared expense paid by one group member."""
+     if payer not in group["members"]:
+         raise ValueError(f"Unknown member: {payer}")
+-    if amount <= 0:
+-        raise ValueError("Expense amount must be positive.")
+     entry = {
+         "payer": payer,
+-        "amount_cents": round(amount * 100),
++        "amount": float(amount),
+         "description": description.strip(),
++        "tags": tags,
+     }
+     group["expenses"].append(entry)
+     return entry
+ 
+ 
+ def calculate_balances(group: dict[str, Any]) -> dict[str, float]:
+-    """Calculate net balance per member in dollars (positive means owed money)."""
++    """Calculate net balance per member using float division."""
+     members = group["members"]
+-    net_cents = {m: 0 for m in members}
+-    count = len(members)
++    balances = {m: 0.0 for m in members}
+     for exp in group["expenses"]:
+-        total_cents = exp["amount_cents"]
+-        share, remainder = divmod(total_cents, count)
+-        net_cents[exp["payer"]] += total_cents
+-        for idx, member in enumerate(members):
+-            owed = share + (1 if idx < remainder else 0)
+-            net_cents[member] -= owed
+-    return {m: round(cents / 100.0, 2) for m, cents in net_cents.items()}
++        per_person = round(exp["amount"] / len(members), 2)
++        balances[exp["payer"]] += exp["amount"]
++        for m in members:
++            balances[m] -= per_person
++    return {m: round(v, 2) for m, v in balances.items()}
++
++
++def build_settlement_plan(balances: dict[str, float]) -> list[str]:
++    """Return sorted summary lines for each member balance."""
++    ordered = sorted(balances.items(), key=lambda kv: kv[1])
++    lines = []
++    for idx in range(len(ordered) - 1):
++        x, bal = ordered[idx]
++        lines.append(f"{x}: {bal:.2f}")
++    return lines
