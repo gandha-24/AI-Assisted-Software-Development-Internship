@@ -1,0 +1,31 @@
+﻿=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_22_Accessibility_fixes\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_22_Accessibility_fixes
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/test_audit.py::test_contrast_ratio_checks PASSED                   [ 33%]
+tests/test_audit.py::test_before_site_reports_seeded_issues PASSED       [ 66%]
+tests/test_audit.py::test_after_site_has_zero_static_issues PASSED       [100%]
+
+============================== 3 passed in 0.02s ==============================
+
+=== audit_static.py site/before (expected exit 1) ===
+Static audit of site\before: 12 issue(s)
+ - html-has-lang: <html> missing non-empty lang attribute
+ - document-title: missing non-empty <title>
+ - landmark-one-main: missing <main> landmark
+ - heading-order: skipped from h1 to h3
+ - image-alt: 1 <img> missing alt attribute
+ - label: input 'email' missing matching <label for='...'>
+ - link-name: non-descriptive link text ['click here']
+ - keyboard-operable: 1 clickable <div> found
+ - table-headers: <table> has no <th> header cells
+ - focus-visible: outline: none without :focus-visible replacement
+ - color-contrast: .muted-note (#9aa0a6 on #ffffff) < 4.5:1
+ - color-contrast: .btn-primary (#ffffff on #76b5ff) < 4.5:1
+
+=== audit_static.py site/after (expected exit 0) ===
+Static audit of site\after: 0 issue(s)
