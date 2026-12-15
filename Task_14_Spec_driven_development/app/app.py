@@ -58,6 +58,22 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH) -> Flask:
         habits = [serialize_habit(conn, row) for row in rows]
         return jsonify({"habits": habits, "count": len(habits)}), 200
 
+    @app.get("/habits/<int:habit_id>")
+    def get_habit(habit_id: int) -> tuple[Response, int]:
+        row = conn.execute("SELECT * FROM habits WHERE id = ?", (habit_id,)).fetchone()
+        if row is None:
+            return jsonify({"error": "Habit not found.", "code": "HABIT_NOT_FOUND"}), 404
+        return jsonify(serialize_habit(conn, row, include_checkins=True)), 200
+
+    @app.delete("/habits/<int:habit_id>")
+    def delete_habit(habit_id: int) -> tuple[Response, int]:
+        row = conn.execute("SELECT * FROM habits WHERE id = ?", (habit_id,)).fetchone()
+        if row is None:
+            return jsonify({"error": "Habit not found."}), 404
+        conn.execute("DELETE FROM habits WHERE id = ?", (habit_id,))
+        conn.commit()
+        return jsonify({"deleted": habit_id}), 200
+
     @app.post("/habits/<int:habit_id>/checkins")
     def create_checkin(habit_id: int) -> tuple[Response, int]:
         habit = conn.execute("SELECT * FROM habits WHERE id = ?", (habit_id,)).fetchone()
