@@ -1,0 +1,37 @@
+=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task 8\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task 8
+collecting ... collected 12 items
+
+tests/test_characterization.py::test_empty_string_returns_empty_report PASSED [  8%]
+tests/test_characterization.py::test_none_input_returns_empty_report PASSED [ 16%]
+tests/test_characterization.py::test_whitespace_only_returns_empty_report PASSED [ 25%]
+tests/test_characterization.py::test_valid_order_no_discount_and_tax PASSED [ 33%]
+tests/test_characterization.py::test_gold_tier_discount PASSED           [ 41%]
+tests/test_characterization.py::test_silver_tier_discount PASSED         [ 50%]
+tests/test_characterization.py::test_bulk_order_discount_threshold_exact PASSED [ 58%]
+tests/test_characterization.py::test_malformed_line_error PASSED         [ 66%]
+tests/test_characterization.py::test_missing_customer_or_product PASSED  [ 75%]
+tests/test_characterization.py::test_negative_or_zero_quantity PASSED    [ 83%]
+tests/test_characterization.py::test_non_numeric_quantity_and_price PASSED [ 91%]
+tests/test_characterization.py::test_negative_price_and_mixed_valid_orders PASSED [100%]
+
+============================= 12 passed in 0.02s ==============================
+
+=== python messy_orders.py ===
+SKIP: Customer D,Broken Row,abc,10.00,NONE
+Processed 3 valid order(s).
+=== ORDER REPORT ===
+Customer A | Widget Alpha | qty=2 | unit=$60.00 | disc=$18.00 | tax=$8.16 | total=$110.16
+Customer B | Gadget Beta | qty=1 | unit=$120.00 | disc=$6.00 | tax=$9.12 | total=$123.12
+Customer C | Cable Pack | qty=3 | unit=$15.00 | disc=$4.50 | tax=$3.24 | total=$43.74
+--- SUMMARY ---
+Valid Orders: 3
+Subtotal: $285.00
+Discount: $28.50
+Tax: $20.52
+Grand Total: $277.02
+--- ERRORS ---
+Line 4: invalid quantity

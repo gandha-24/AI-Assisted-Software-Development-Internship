@@ -1,0 +1,67 @@
+Cloning repository into: C:\Users\gandh\AppData\Local\Temp\bookshelf_verify_83595975
+powershell : Cloning into 'C:\Users\gandh\AppData\Local\Temp\bookshelf_verify_83595975'...
+At line:20 char:14
++ ... verifyOut = powershell -ExecutionPolicy Bypass -File ".\scripts\verif ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'C...fy_83595975'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+done.
+Creating fresh virtual environment...
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+WARNING: Location 'D:\wheels' is ignored: it is either a non-existing path or lacks a specific scheme.
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: C:\Users\gandh\AppData\Local\Temp\bookshelf_verify_83595975\.venv\Scripts\python.exe -m pip 
+install --upgrade pip
+Running pytest suite...
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gandh\AppData\Local\Temp\bookshelf_verify_83595975\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\gandh\AppData\Local\Temp\bookshelf_verify_83595975
+collecting ... collected 11 items
+
+tests/test_bookshelf.py::test_list_books_returns_seed_data PASSED        [  9%]
+tests/test_bookshelf.py::test_get_single_book_success_and_not_found PASSED [ 18%]
+tests/test_bookshelf.py::test_create_book_success PASSED                 [ 27%]
+tests/test_bookshelf.py::test_create_book_validation_errors[payload0] PASSED [ 36%]
+tests/test_bookshelf.py::test_create_book_validation_errors[payload1] PASSED [ 45%]
+tests/test_bookshelf.py::test_create_book_validation_errors[payload2] PASSED [ 54%]
+tests/test_bookshelf.py::test_create_book_validation_errors[payload3] PASSED [ 63%]
+tests/test_bookshelf.py::test_create_book_validation_errors[payload4] PASSED [ 72%]
+tests/test_bookshelf.py::test_create_book_validation_errors[payload5] PASSED [ 81%]
+tests/test_bookshelf.py::test_create_book_requires_json_content_type PASSED [ 90%]
+tests/test_bookshelf.py::test_delete_book_success_and_not_found PASSED   [100%]
+
+============================= 11 passed in 0.14s ==============================
+Starting Flask server on http://127.0.0.1:5000...
+Calling GET /books...
+{
+    "books":  [
+                  {
+                      "author":  "Author A",
+                      "id":  1,
+                      "title":  "Clean Foundations",
+                      "year":  2022
+                  },
+                  {
+                      "author":  "Author B",
+                      "id":  2,
+                      "title":  "Testing First Steps",
+                      "year":  2024
+                  }
+              ]
+}
+Fresh setup verification PASSED.

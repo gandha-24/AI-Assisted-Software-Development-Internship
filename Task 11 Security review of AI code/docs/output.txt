@@ -1,0 +1,40 @@
+=== Exploit tests against insecure_version/app.py ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task 11 Security review of AI code\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task 11 Security review of AI code
+collecting ... collected 4 items
+
+tests/test_vulnerabilities.py::test_sql_injection_logs_in_without_password PASSED [ 25%]
+tests/test_vulnerabilities.py::test_database_stores_plaintext_passwords PASSED [ 50%]
+tests/test_vulnerabilities.py::test_empty_and_oversized_input_accepted PASSED [ 75%]
+tests/test_vulnerabilities.py::test_user_enumeration_via_different_error_messages PASSED [100%]
+
+============================== 4 passed in 0.20s ==============================
+
+=== Security tests proving attacks fail against secure_version/app.py ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task 11 Security review of AI code\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task 11 Security review of AI code
+collecting ... collected 14 items
+
+tests/test_secure_app.py::test_sql_injection_blocked PASSED              [  7%]
+tests/test_secure_app.py::test_passwords_are_salted_hashed_in_db PASSED  [ 14%]
+tests/test_secure_app.py::test_input_validation_rejects_empty_oversized_and_invalid_chars[payload0] PASSED [ 21%]
+tests/test_secure_app.py::test_input_validation_rejects_empty_oversized_and_invalid_chars[payload1] PASSED [ 28%]
+tests/test_secure_app.py::test_input_validation_rejects_empty_oversized_and_invalid_chars[payload2] PASSED [ 35%]
+tests/test_secure_app.py::test_input_validation_rejects_empty_oversized_and_invalid_chars[payload3] PASSED [ 42%]
+tests/test_secure_app.py::test_input_validation_rejects_empty_oversized_and_invalid_chars[payload4] PASSED [ 50%]
+tests/test_secure_app.py::test_input_validation_rejects_empty_oversized_and_invalid_chars[payload5] PASSED [ 57%]
+tests/test_secure_app.py::test_requires_json_content_type PASSED         [ 64%]
+tests/test_secure_app.py::test_missing_secret_key_raises_error_and_debug_is_off PASSED [ 71%]
+tests/test_secure_app.py::test_generic_login_error_prevents_enumeration PASSED [ 78%]
+tests/test_secure_app.py::test_brute_force_lockout_triggers PASSED       [ 85%]
+tests/test_secure_app.py::test_session_cookie_flags_configured PASSED    [ 92%]
+tests/test_secure_app.py::test_home_serves_html_login_form PASSED        [100%]
+
+============================= 14 passed in 3.10s ==============================
+
+=== Live HTML form check ===
+GET / -> HTTP 200, length=1578

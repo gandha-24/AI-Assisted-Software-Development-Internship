@@ -1,0 +1,12 @@
+*   66ca631 Merge feature/search-and-priority into main
+|\  
+| * 5bf00b0 docs: add AI commit drafts, PR template, and PR description
+| * 4515ac2 docs: update README with priority and search usage
+| * 4458131 test: add unit tests for priority validation and search command
+| * 28d1959 feat: add search subcommand for case-insensitive task matching
+| * 249383e feat: validate priority values against low, medium, and high
+| * 18a51bc feat: add --priority option to add and list commands
+|/  
+* 078281a test: add pytest suite and initial README for todo_cli
+* ec3b096 feat: implement core todo add, list, done, and delete commands
+* 9971da1 chore: initialize todo_cli project skeleton
