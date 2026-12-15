@@ -44,8 +44,8 @@ function splitAndTrim(text, sep = null) {
     throw new Error("text must be a string.");
   }
   if (sep === null || sep === undefined) {
-    // Pitfall: split(/\s+/) leaves empty strings at leading/trailing whitespace.
-    return text.split(/\s+/);
+    const trimmed = text.trim();
+    return trimmed === "" ? [] : trimmed.split(/\s+/);
   }
   if (typeof sep !== "string" || sep === "") {
     throw new Error("sep must be a non-empty string or null.");
@@ -75,8 +75,7 @@ function sortNumbers(items) {
   if (!Array.isArray(items) || !items.every((x) => typeof x === "number" && Number.isFinite(x))) {
     throw new Error("items must be a list of numbers.");
   }
-  // Pitfall: default Array.prototype.sort() converts numbers to strings!
-  return [...items].sort();
+  return [...items].sort((a, b) => a - b);
 }
 
 function dateAddAndWeekday(dateStr, days) {
