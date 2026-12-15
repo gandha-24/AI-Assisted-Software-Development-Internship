@@ -1,0 +1,1 @@
+"""Modernized inventory report package."""
