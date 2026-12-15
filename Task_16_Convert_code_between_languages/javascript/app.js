@@ -10,15 +10,21 @@ function intDivMod(a, b) {
   if (b === 0) {
     throw new Error("Divisor b cannot be zero.");
   }
-  // Pitfall: Math.trunc and % use truncation toward zero, not Python floor division.
-  return { quotient: Math.trunc(a / b), remainder: a % b };
+  const quotient = Math.floor(a / b);
+  const remainder = a - quotient * b;
+  return { quotient, remainder };
 }
 
 function roundHalf(value) {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new Error("value must be a number.");
   }
-  // Pitfall: Math.round rounds .5 toward +Infinity instead of round-half-to-even.
+  // Python round-half-to-even (banker's rounding)
+  const floorVal = Math.floor(value);
+  const diff = value - floorVal;
+  if (Math.abs(diff - 0.5) < 1e-12) {
+    return floorVal % 2 === 0 ? floorVal : floorVal + 1;
+  }
   return Math.round(value);
 }
 
