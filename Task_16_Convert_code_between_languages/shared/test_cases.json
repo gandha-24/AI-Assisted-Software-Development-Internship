@@ -1,0 +1,56 @@
+[
+  {"id": "c01", "fn": "int_div_mod", "args": {"a": 10, "b": 3}},
+  {"id": "c02", "fn": "int_div_mod", "args": {"a": -7, "b": 3}},
+  {"id": "c03", "fn": "int_div_mod", "args": {"a": 7, "b": -3}},
+  {"id": "c04", "fn": "int_div_mod", "args": {"a": 5, "b": 0}},
+
+  {"id": "c05", "fn": "round_half", "args": {"value": 2.5}},
+  {"id": "c06", "fn": "round_half", "args": {"value": 3.5}},
+  {"id": "c07", "fn": "round_half", "args": {"value": -2.5}},
+  {"id": "c08", "fn": "round_half", "args": {"value": "bad"}},
+
+  {"id": "c09", "fn": "float_sum_format", "args": {"a": 0.1, "b": 0.2}},
+  {"id": "c10", "fn": "float_sum_format", "args": {"a": 19.99, "b": 0.01}},
+  {"id": "c11", "fn": "float_sum_format", "args": {"a": 1.005, "b": 0.0}},
+  {"id": "c12", "fn": "float_sum_format", "args": {"a": true, "b": 1}},
+
+  {"id": "c13", "fn": "split_and_trim", "args": {"text": "  alpha   beta\tgamma  ", "sep": null}},
+  {"id": "c14", "fn": "split_and_trim", "args": {"text": "a, b, , c ", "sep": ","}},
+  {"id": "c15", "fn": "split_and_trim", "args": {"text": "   ", "sep": null}},
+  {"id": "c16", "fn": "split_and_trim", "args": {"text": 123, "sep": ","}},
+
+  {"id": "c17", "fn": "unicode_length_and_reverse", "args": {"text": "invoice"}},
+  {"id": "c18", "fn": "unicode_length_and_reverse", "args": {"text": "🚀ab"}},
+  {"id": "c19", "fn": "unicode_length_and_reverse", "args": {"text": "café"}},
+  {"id": "c20", "fn": "unicode_length_and_reverse", "args": {"text": null}},
+
+  {"id": "c21", "fn": "sort_mixed_case_strings", "args": {"items": ["banana", "Apple", "cherry"]}},
+  {"id": "c22", "fn": "sort_mixed_case_strings", "args": {"items": ["zeta", "Beta", "alpha", "Alpha"]}},
+  {"id": "c23", "fn": "sort_mixed_case_strings", "args": {"items": []}},
+  {"id": "c24", "fn": "sort_mixed_case_strings", "args": {"items": ["ok", 42]}},
+
+  {"id": "c25", "fn": "sort_numbers", "args": {"items": [10, 2, 1, 20, -5]}},
+  {"id": "c26", "fn": "sort_numbers", "args": {"items": [-10, -2, -100, 0, 5]}},
+  {"id": "c27", "fn": "sort_numbers", "args": {"items": [3.5, 1.2, 10.0, 2.1]}},
+  {"id": "c28", "fn": "sort_numbers", "args": {"items": ["10", "2"]}},
+
+  {"id": "c29", "fn": "date_add_and_weekday", "args": {"date_str": "2026-03-08", "days": 2}},
+  {"id": "c30", "fn": "date_add_and_weekday", "args": {"date_str": "2026-12-31", "days": 1}},
+  {"id": "c31", "fn": "date_add_and_weekday", "args": {"date_str": "2026-05-01", "days": -1}},
+  {"id": "c32", "fn": "date_add_and_weekday", "args": {"date_str": "2026-02-30", "days": 1}},
+
+  {"id": "c33", "fn": "object_key_order_and_lookup", "args": {"pairs": [["2", "two"], ["1", "one"], ["x", "ex"]], "lookup_key": "1"}},
+  {"id": "c34", "fn": "object_key_order_and_lookup", "args": {"pairs": [["b", 2], ["10", 10], ["2", 20], ["a", 1]], "lookup_key": "missing"}},
+  {"id": "c35", "fn": "object_key_order_and_lookup", "args": {"pairs": [["k", "v"]], "lookup_key": "k"}},
+  {"id": "c36", "fn": "object_key_order_and_lookup", "args": {"pairs": "not-a-list", "lookup_key": "k"}},
+
+  {"id": "c37", "fn": "check_truthiness", "args": {"value": []}},
+  {"id": "c38", "fn": "check_truthiness", "args": {"value": {}}},
+  {"id": "c39", "fn": "check_truthiness", "args": {"value": 0}},
+  {"id": "c40", "fn": "check_truthiness", "args": {"value": "0"}},
+  {"id": "c41", "fn": "check_truthiness", "args": {"value": ""}},
+
+  {"id": "c42", "fn": "big_factorial", "args": {"n": 0}},
+  {"id": "c43", "fn": "big_factorial", "args": {"n": 25}},
+  {"id": "c44", "fn": "big_factorial", "args": {"n": -1}}
+]
