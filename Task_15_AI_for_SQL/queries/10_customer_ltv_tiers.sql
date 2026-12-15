@@ -3,7 +3,7 @@ WITH customer_totals AS (
     SELECT
         c.id AS customer_id,
         c.name,
-        COUNT(o.id) AS order_count,
+        COUNT(DISTINCT o.id) AS order_count,
         ROUND(COALESCE(SUM(oi.quantity * oi.unit_price), 0.0), 2) AS total_spend
     FROM customers c
     LEFT JOIN orders o
