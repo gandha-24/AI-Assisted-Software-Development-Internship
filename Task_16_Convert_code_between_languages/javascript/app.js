@@ -102,14 +102,13 @@ function objectKeyOrderAndLookup(pairs, lookupKey) {
   if (typeof lookupKey !== "string") {
     throw new Error("lookup_key must be a string.");
   }
-  // Pitfall: plain JS objects reorder integer-like string keys ("1", "2") before other keys!
-  const obj = {};
+  const map = new Map();
   for (const [k, v] of pairs) {
-    obj[k] = v;
+    map.set(k, v);
   }
   return {
-    keys: Object.keys(obj),
-    found: Object.prototype.hasOwnProperty.call(obj, lookupKey) ? obj[lookupKey] : null,
+    keys: Array.from(map.keys()),
+    found: map.has(lookupKey) ? map.get(lookupKey) : null,
   };
 }
 
@@ -123,12 +122,11 @@ function bigFactorial(n) {
   if (!Number.isInteger(n) || n < 0 || n > 100) {
     throw new Error("n must be an integer between 0 and 100.");
   }
-  // Pitfall: Number overflows safe integer precision past 20! (25! loses precision).
-  let acc = 1;
-  for (let i = 2; i <= n; i++) {
+  let acc = 1n;
+  for (let i = 2n; i <= BigInt(n); i++) {
     acc *= i;
   }
-  return String(acc);
+  return acc.toString();
 }
 
 const DISPATCH = {
