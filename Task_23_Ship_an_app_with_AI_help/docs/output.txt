@@ -1,0 +1,33 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_23_Ship_an_app_with_AI_help\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_23_Ship_an_app_with_AI_help
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 10 items
+
+tests/test_auth.py::test_register_login_logout_flow PASSED               [ 10%]
+tests/test_auth.py::test_duplicate_username_and_bad_validation_rejected PASSED [ 20%]
+tests/test_auth.py::test_login_rate_limiter_blocks_after_five_failures PASSED [ 30%]
+tests/test_security.py::test_health_and_security_headers PASSED          [ 40%]
+tests/test_security.py::test_missing_csrf_rejected_with_400 PASSED       [ 50%]
+tests/test_security.py::test_prod_config_requires_secret_key PASSED      [ 60%]
+tests/test_security.py::test_unauthenticated_redirected_to_login PASSED  [ 70%]
+tests/test_tasks.py::test_create_toggle_delete_own_task PASSED           [ 80%]
+tests/test_tasks.py::test_cross_user_task_access_returns_403 PASSED      [ 90%]
+tests/test_tasks.py::test_invalid_task_input_returns_400 PASSED          [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+study_planner\__init__.py      32      0   100%
+study_planner\auth.py          56      0   100%
+study_planner\config.py        15      0   100%
+study_planner\db.py            26      0   100%
+study_planner\security.py      60      4    93%   75, 86-87, 90
+study_planner\tasks.py         60      1    98%   72
+---------------------------------------------------------
+TOTAL                         249      5    98%
+============================= 10 passed in 1.92s ==============================
