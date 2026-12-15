@@ -6,11 +6,17 @@ from typing import Any
 
 
 def calculate_streak(checkin_dates: list[str], today: date | None = None) -> int:
-    """Compute consecutive check-in days ending today."""
+    """Compute consecutive check-in days ending today or yesterday."""
     ref_day = today or date.today()
     date_set = set(checkin_dates)
+    if ref_day.isoformat() in date_set:
+        cursor = ref_day
+    elif (ref_day - timedelta(days=1)).isoformat() in date_set:
+        cursor = ref_day - timedelta(days=1)
+    else:
+        return 0
+
     streak = 0
-    cursor = ref_day
     while cursor.isoformat() in date_set:
         streak += 1
         cursor -= timedelta(days=1)
