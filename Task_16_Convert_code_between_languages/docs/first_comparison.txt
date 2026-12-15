@@ -1,0 +1,10 @@
+python.exe : Traceback (most recent call last):
+At line:3 char:13
++ $firstCmp = & ".\$t16\.venv\Scripts\python.exe" "$t16\compare.py" 2>& ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\Projects\AI Assisted S. Dev\Task_16_Convert_code_between_languages\compare.py", line 68, in <module>
+    print(table)
+UnicodeEncodeError: 'utf-8' codec can't encode characters in position 1745-1746: surrogates not allowed
