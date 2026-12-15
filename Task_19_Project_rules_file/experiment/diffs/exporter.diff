@@ -1,0 +1,44 @@
+﻿diff --git a/experiment/without_rules/exporter.py b/experiment/with_rules/exporter.py
+index 73c5ab3..429b48f 100644
+--- a/experiment/without_rules/exporter.py
++++ b/experiment/with_rules/exporter.py
+@@ -1,13 +1,29 @@
++"""JSON export helper for saved notes."""
++
++from __future__ import annotations
++
+ import json
+-import os
++import logging
++from pathlib import Path
++
++logger = logging.getLogger(__name__)
++
++
++def export_notes(storage_path: Path, destination: Path) -> int:
++    """Export all notes from storage to a JSON file.
++
++    Args:
++        storage_path: Source notes JSON file.
++        destination: Target export JSON file.
+ 
+-def export_notes(db_path, out_file):
+-    if not os.path.exists(db_path):
+-        print("No notes found")
++    Returns:
++        Number of exported notes.
++    """
++    if not storage_path.exists():
++        logger.warning("Storage file %s does not exist", storage_path)
+         return 0
+-    with open(db_path, "r") as f:
+-        data = json.load(f)
+-    with open(out_file, "w") as out:
+-        json.dump(data, out, indent=2)
+-    print("Exported", len(data), "notes")
+-    return len(data)
++    notes = json.loads(storage_path.read_text(encoding="utf-8"))
++    destination.parent.mkdir(parents=True, exist_ok=True)
++    destination.write_text(json.dumps(notes, indent=2), encoding="utf-8")
++    logger.info("Exported %d notes to %s", len(notes), destination)
++    return len(notes)

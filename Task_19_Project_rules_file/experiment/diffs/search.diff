@@ -1,0 +1,55 @@
+﻿diff --git a/experiment/without_rules/search.py b/experiment/with_rules/search.py
+index c3f4301..a11978c 100644
+--- a/experiment/without_rules/search.py
++++ b/experiment/with_rules/search.py
+@@ -1,14 +1,39 @@
++"""Keyword search over saved notes."""
++
++from __future__ import annotations
++
+ import json
+-import os
++import logging
++from pathlib import Path
++from typing import Any
++
++logger = logging.getLogger(__name__)
++
++
++def search_notes(storage_path: Path, keyword: str) -> list[dict[str, Any]]:
++    """Search notes whose title or body contains keyword (case-insensitive).
++
++    Args:
++        storage_path: Path to the notes JSON file.
++        keyword: Non-empty search term.
++
++    Returns:
++        Matching note dictionaries.
+ 
+-def search_notes(db_path, keyword):
+-    if not os.path.exists(db_path):
++    Raises:
++        ValueError: If keyword is empty or whitespace-only.
++    """
++    term = keyword.strip().lower()
++    if not term:
++        raise ValueError("Search keyword cannot be empty")
++    if not storage_path.exists():
+         return []
+-    with open(db_path, "r") as f:
+-        notes = json.load(f)
+-    results = []
+-    for n in notes:
+-        if keyword.lower() in n["title"].lower() or keyword.lower() in n["body"].lower():
+-            results.append(n)
+-    print("Found", len(results), "matches")
+-    return results
++    notes: list[dict[str, Any]] = json.loads(storage_path.read_text(encoding="utf-8"))
++    matches = [
++        note
++        for note in notes
++        if term in str(note.get("title", "")).lower()
++        or term in str(note.get("body", "")).lower()
++    ]
++    logger.info("Found %d matching notes for '%s'", len(matches), term)
++    return matches
