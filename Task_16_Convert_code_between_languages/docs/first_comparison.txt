@@ -1,10 +1,48 @@
-python.exe : Traceback (most recent call last):
-At line:3 char:13
-+ $firstCmp = & ".\$t16\.venv\Scripts\python.exe" "$t16\compare.py" 2>& ...
-+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  File "D:\Projects\AI Assisted S. Dev\Task_16_Convert_code_between_languages\compare.py", line 68, in <module>
-    print(table)
-UnicodeEncodeError: 'utf-8' codec can't encode characters in position 1745-1746: surrogates not allowed
+| Case | Function | Python Output | JS Output | Match |
+| :--- | :--- | :--- | :--- | :---: |
+| c01 | int_div_mod | `{"quotient": 3, "remainder": 1}` | `{"quotient": 3, "remainder": 1}` | YES |
+| c02 | int_div_mod | `{"quotient": -3, "remainder": 2}` | `{"quotient": -2, "remainder": -1}` | NO |
+| c03 | int_div_mod | `{"quotient": -3, "remainder": -2}` | `{"quotient": -2, "remainder": 1}` | NO |
+| c04 | int_div_mod | `"ERR: Divisor b cannot be zero."` | `"ERR: Divisor b cannot be zero."` | YES |
+| c05 | round_half | `2` | `3` | NO |
+| c06 | round_half | `4` | `4` | YES |
+| c07 | round_half | `-2` | `-2` | YES |
+| c08 | round_half | `"ERR: value must be a number."` | `"ERR: value must be a number."` | YES |
+| c09 | float_sum_format | `{"formatted": "0.30", "rounded2": 0.3}` | `{"formatted": "0.30", "rounded2": 0.3}` | YES |
+| c10 | float_sum_format | `{"formatted": "20.00", "rounded2": 20.0}` | `{"formatted": "20.00", "rounded2": 20}` | YES |
+| c11 | float_sum_format | `{"formatted": "1.00", "rounded2": 1.0}` | `{"formatted": "1.00", "rounded2": 1}` | YES |
+| c12 | float_sum_format | `"ERR: a and b must be numbers."` | `"ERR: a and b must be numbers."` | YES |
+| c13 | split_and_trim | `["alpha", "beta", "gamma"]` | `["", "alpha", "beta", "gamma", ""]` | NO |
+| c14 | split_and_trim | `["a", "b", "c"]` | `["a", "b", "c"]` | YES |
+| c15 | split_and_trim | `[]` | `["", ""]` | NO |
+| c16 | split_and_trim | `"ERR: text must be a string."` | `"ERR: text must be a string."` | YES |
+| c17 | unicode_length_and_reverse | `{"length": 7, "reversed": "eciovni"}` | `{"length": 7, "reversed": "eciovni"}` | YES |
+| c18 | unicode_length_and_reverse | `{"length": 3, "reversed": "ba🚀"}` | `{"length": 4, "reversed": "ba\ude80\ud83d"}` | NO |
+| c19 | unicode_length_and_reverse | `{"length": 4, "reversed": "éfac"}` | `{"length": 4, "reversed": "éfac"}` | YES |
+| c20 | unicode_length_and_reverse | `"ERR: text must be a string."` | `"ERR: text must be a string."` | YES |
+| c21 | sort_mixed_case_strings | `["Apple", "banana", "cherry"]` | `["Apple", "banana", "cherry"]` | YES |
+| c22 | sort_mixed_case_strings | `["Alpha", "Beta", "alpha", "zeta"]` | `["Alpha", "Beta", "alpha", "zeta"]` | YES |
+| c23 | sort_mixed_case_strings | `[]` | `[]` | YES |
+| c24 | sort_mixed_case_strings | `"ERR: items must be a list of strings."` | `"ERR: items must be a list of strings."` | YES |
+| c25 | sort_numbers | `[-5, 1, 2, 10, 20]` | `[-5, 1, 10, 2, 20]` | NO |
+| c26 | sort_numbers | `[-100, -10, -2, 0, 5]` | `[-10, -100, -2, 0, 5]` | NO |
+| c27 | sort_numbers | `[1.2, 2.1, 3.5, 10.0]` | `[1.2, 10, 2.1, 3.5]` | NO |
+| c28 | sort_numbers | `"ERR: items must be a list of numbers."` | `"ERR: items must be a list of numbers."` | YES |
+| c29 | date_add_and_weekday | `{"date": "2026-03-10", "weekday": "Tuesday"}` | `{"date": "2026-03-10", "weekday": "Tuesday"}` | YES |
+| c30 | date_add_and_weekday | `{"date": "2027-01-01", "weekday": "Friday"}` | `{"date": "2027-01-01", "weekday": "Friday"}` | YES |
+| c31 | date_add_and_weekday | `{"date": "2026-04-30", "weekday": "Thursday"}` | `{"date": "2026-04-30", "weekday": "Thursday"}` | YES |
+| c32 | date_add_and_weekday | `"ERR: Invalid calendar date."` | `"ERR: Invalid calendar date."` | YES |
+| c33 | object_key_order_and_lookup | `{"keys": ["2", "1", "x"], "found": "one"}` | `{"keys": ["1", "2", "x"], "found": "one"}` | NO |
+| c34 | object_key_order_and_lookup | `{"keys": ["b", "10", "2", "a"], "found": null}` | `{"keys": ["2", "10", "b", "a"], "found": null}` | NO |
+| c35 | object_key_order_and_lookup | `{"keys": ["k"], "found": "v"}` | `{"keys": ["k"], "found": "v"}` | YES |
+| c36 | object_key_order_and_lookup | `"ERR: pairs must be a list of [string_key, value] pairs."` | `"ERR: pairs must be a list of [string_key, value] pairs."` | YES |
+| c37 | check_truthiness | `false` | `true` | NO |
+| c38 | check_truthiness | `false` | `true` | NO |
+| c39 | check_truthiness | `false` | `false` | YES |
+| c40 | check_truthiness | `true` | `true` | YES |
+| c41 | check_truthiness | `false` | `false` | YES |
+| c42 | big_factorial | `"1"` | `"1"` | YES |
+| c43 | big_factorial | `"15511210043330985984000000"` | `"1.5511210043330986e+25"` | NO |
+| c44 | big_factorial | `"ERR: n must be between 0 and 100."` | `"ERR: n must be an integer between 0 and 100."` | YES |
+
+Total cases: 44 | Matches: 30 | Mismatches: 14

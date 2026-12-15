@@ -55,7 +55,11 @@ def run_compare(cases_path: Path = CASES_FILE) -> tuple[int, str]:
             mismatches += 1
 
         p_str = json.dumps(p["result"] if p["ok"] else f"ERR: {p['error']}", ensure_ascii=False)
-        j_str = json.dumps(j["result"] if j["ok"] else f"ERR: {j['error']}", ensure_ascii=False)
+        try:
+            j_str = json.dumps(j["result"] if j["ok"] else f"ERR: {j['error']}", ensure_ascii=False)
+            j_str.encode("utf-8")
+        except UnicodeEncodeError:
+            j_str = json.dumps(j["result"] if j["ok"] else f"ERR: {j['error']}", ensure_ascii=True)
         lines.append(f"| {cid} | {fn_name} | `{p_str}` | `{j_str}` | {'YES' if matched else 'NO'} |")
 
     lines.append("")
