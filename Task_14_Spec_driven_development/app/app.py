@@ -2,6 +2,7 @@
 
 from datetime import date, datetime
 from pathlib import Path
+import re
 import sqlite3
 
 from flask import Flask, Response, jsonify, request
@@ -11,6 +12,7 @@ from app.models import calculate_streak, get_habit_checkins, serialize_habit
 
 MAX_HABITS = 20
 MAX_NAME_LEN = 50
+STRICT_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def create_app(db_path: Path | str = DEFAULT_DB_PATH) -> Flask:
@@ -98,7 +100,7 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH) -> Flask:
         if raw_date is None:
             checkin_date = date.today().isoformat()
         else:
-            if not isinstance(raw_date, str):
+            if not isinstance(raw_date, str) or not STRICT_DATE_PATTERN.match(raw_date):
                 return jsonify({"error": "Date must be YYYY-MM-DD.", "code": "INVALID_DATE"}), 400
             try:
                 parsed = datetime.strptime(raw_date, "%Y-%m-%d").date()
