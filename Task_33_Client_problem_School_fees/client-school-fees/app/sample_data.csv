@@ -1,0 +1,7 @@
+student_id,name,class,fee_due,status
+S1001,Aarav K,8A,12000,Unpaid
+S1002,Diya M,8A,0,Paid
+S1003,Rohan S,9B,12000,Late
+S1004,Meera P,7C,6000,Partial
+S1005,Kabir R,10A,0,Paid
+S1006,Ananya V,9A,12000,Unpaid
