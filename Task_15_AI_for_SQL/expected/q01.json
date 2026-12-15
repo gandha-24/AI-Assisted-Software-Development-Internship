@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "customer_id": 1,
+    "order_date": "2026-05-01",
+    "status": "completed"
+  },
+  {
+    "id": 2,
+    "customer_id": 1,
+    "order_date": "2026-05-10",
+    "status": "completed"
+  },
+  {
+    "id": 3,
+    "customer_id": 2,
+    "order_date": "2026-05-12",
+    "status": "completed"
+  },
+  {
+    "id": 5,
+    "customer_id": 3,
+    "order_date": "2026-05-18",
+    "status": "completed"
+  },
+  {
+    "id": 7,
+    "customer_id": 4,
+    "order_date": "2026-05-22",
+    "status": "completed"
+  },
+  {
+    "id": 8,
+    "customer_id": 5,
+    "order_date": "2026-05-25",
+    "status": "completed"
+  },
+  {
+    "id": 9,
+    "customer_id": 1,
+    "order_date": "2026-06-01",
+    "status": "completed"
+  },
+  {
+    "id": 11,
+    "customer_id": 2,
+    "order_date": "2026-06-05",
+    "status": "completed"
+  },
+  {
+    "id": 12,
+    "customer_id": 3,
+    "order_date": "2026-06-08",
+    "status": "completed"
+  }
+]

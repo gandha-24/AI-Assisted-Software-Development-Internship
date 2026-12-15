@@ -1,0 +1,17 @@
+[
+  {
+    "customer_id": 1,
+    "name": "Customer A",
+    "completed_spend": 234.0
+  },
+  {
+    "customer_id": 2,
+    "name": "Customer B",
+    "completed_spend": 113.0
+  },
+  {
+    "customer_id": 3,
+    "name": "Customer C",
+    "completed_spend": 106.0
+  }
+]

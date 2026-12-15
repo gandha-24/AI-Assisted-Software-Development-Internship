@@ -1,0 +1,17 @@
+[
+  {
+    "id": 3,
+    "name": "Mechanical Keyboard",
+    "price": 90.0
+  },
+  {
+    "id": 8,
+    "name": "Desk Lamp Pro",
+    "price": 60.0
+  },
+  {
+    "id": 1,
+    "name": "USB-C Hub",
+    "price": 45.0
+  }
+]

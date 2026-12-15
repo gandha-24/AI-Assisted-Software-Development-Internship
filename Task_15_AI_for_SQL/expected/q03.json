@@ -1,0 +1,14 @@
+[
+  {
+    "status": "cancelled",
+    "order_count": 2
+  },
+  {
+    "status": "completed",
+    "order_count": 9
+  },
+  {
+    "status": "pending",
+    "order_count": 1
+  }
+]

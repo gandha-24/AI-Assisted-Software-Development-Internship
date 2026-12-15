@@ -1,0 +1,44 @@
+[
+  {
+    "customer_id": 1,
+    "name": "Customer A",
+    "order_count": 3,
+    "total_spend": 234.0,
+    "ltv_tier": "Gold"
+  },
+  {
+    "customer_id": 3,
+    "name": "Customer C",
+    "order_count": 3,
+    "total_spend": 151.0,
+    "ltv_tier": "Gold"
+  },
+  {
+    "customer_id": 2,
+    "name": "Customer B",
+    "order_count": 2,
+    "total_spend": 113.0,
+    "ltv_tier": "Silver"
+  },
+  {
+    "customer_id": 4,
+    "name": "Customer D",
+    "order_count": 1,
+    "total_spend": 60.0,
+    "ltv_tier": "Bronze"
+  },
+  {
+    "customer_id": 5,
+    "name": "Customer E",
+    "order_count": 1,
+    "total_spend": 30.0,
+    "ltv_tier": "Bronze"
+  },
+  {
+    "customer_id": 6,
+    "name": "Customer F",
+    "order_count": 0,
+    "total_spend": 0.0,
+    "ltv_tier": "None"
+  }
+]
