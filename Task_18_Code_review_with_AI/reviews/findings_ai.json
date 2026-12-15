@@ -1,0 +1,16 @@
+[
+  {"pr": "PR1", "ground_truth_id": "GT-01"},
+  {"pr": "PR1", "ground_truth_id": "GT-02"},
+  {"pr": "PR1", "ground_truth_id": "GT-03"},
+  {"pr": "PR1", "ground_truth_id": "GT-04"},
+  {"pr": "PR1", "ground_truth_id": "nit"},
+  {"pr": "PR2", "ground_truth_id": "GT-05"},
+  {"pr": "PR2", "ground_truth_id": "GT-06"},
+  {"pr": "PR2", "ground_truth_id": "GT-07"},
+  {"pr": "PR2", "ground_truth_id": "false_positive"},
+  {"pr": "PR2", "ground_truth_id": "nit"},
+  {"pr": "PR3", "ground_truth_id": "GT-09"},
+  {"pr": "PR3", "ground_truth_id": "GT-10"},
+  {"pr": "PR3", "ground_truth_id": "GT-12"},
+  {"pr": "PR3", "ground_truth_id": "nit"}
+]
