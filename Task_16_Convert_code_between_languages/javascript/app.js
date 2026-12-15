@@ -57,10 +57,10 @@ function unicodeLengthAndReverse(text) {
   if (typeof text !== "string") {
     throw new Error("text must be a string.");
   }
-  // Pitfall: .length counts UTF-16 code units and .split("") breaks surrogate pairs like emoji.
+  const chars = Array.from(text);
   return {
-    length: text.length,
-    reversed: text.split("").reverse().join(""),
+    length: chars.length,
+    reversed: chars.reverse().join(""),
   };
 }
 
@@ -83,16 +83,16 @@ function dateAddAndWeekday(dateStr, days) {
     throw new Error("Invalid date_str or days.");
   }
   const [y, m, d] = dateStr.split("-").map(Number);
-  const dt = new Date(y, m - 1, d);
-  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
     throw new Error("Invalid calendar date.");
   }
-  dt.setDate(dt.getDate() + days);
-  const yyyy = dt.getFullYear();
-  const mm = String(dt.getMonth() + 1).padStart(2, "0");
-  const dd = String(dt.getDate()).padStart(2, "0");
+  dt.setUTCDate(dt.getUTCDate() + days);
+  const yyyy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(dt.getUTCDate()).padStart(2, "0");
   const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  return { date: `${yyyy}-${mm}-${dd}`, weekday: weekdays[dt.getDay()] };
+  return { date: `${yyyy}-${mm}-${dd}`, weekday: weekdays[dt.getUTCDay()] };
 }
 
 function objectKeyOrderAndLookup(pairs, lookupKey) {
@@ -114,7 +114,8 @@ function objectKeyOrderAndLookup(pairs, lookupKey) {
 }
 
 function checkTruthiness(value) {
-  // Pitfall: in JS, [] and {} are truthy, unlike Python where empty containers are falsy.
+  if (Array.isArray(value)) return value.length > 0;
+  if (value !== null && typeof value === "object") return Object.keys(value).length > 0;
   return Boolean(value);
 }
 
