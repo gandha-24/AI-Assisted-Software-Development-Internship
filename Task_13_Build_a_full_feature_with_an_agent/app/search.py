@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 import math
-from typing import Mapping
+import sqlite3
+from typing import Any, Mapping
 
 ALLOWED_SORT_COLUMNS: dict[str, str] = {
     "title": "title",
@@ -121,3 +122,76 @@ def parse_search_params(args: Mapping[str, str]) -> SearchParams:
         page=page,
         page_size=page_size,
     )
+
+
+def search_books(conn: sqlite3.Connection, params: SearchParams) -> dict[str, Any]:
+    """Run a parameterised filtered, sorted, and paginated query against books."""
+    conditions: list[str] = []
+    values: list[Any] = []
+
+    if params.q:
+        pattern = f"%{params.q.lower()}%"
+        conditions.append("(LOWER(title) LIKE ? OR LOWER(author) LIKE ?)")
+        values.extend([pattern, pattern])
+
+    if params.genre:
+        conditions.append("LOWER(genre) = ?")
+        values.append(params.genre.lower())
+
+    if params.year_min is not None:
+        conditions.append("year >= ?")
+        values.append(params.year_min)
+
+    if params.year_max is not None:
+        conditions.append("year <= ?")
+        values.append(params.year_max)
+
+    if params.min_rating is not None:
+        conditions.append("rating >= ?")
+        values.append(params.min_rating)
+
+    if params.available is not None:
+        conditions.append("available = ?")
+        values.append(1 if params.available else 0)
+
+    where_clause = f"WHERE {' AND '.join(conditions)}" if conditions else ""
+    sort_col = ALLOWED_SORT_COLUMNS[params.sort]
+    sort_dir = ALLOWED_ORDERS[params.order]
+
+    total = conn.execute(
+        f"SELECT COUNT(*) FROM books {where_clause}",
+        values,
+    ).fetchone()[0]
+
+    offset = (params.page - 1) * params.page_size
+    rows = conn.execute(
+        f"""
+        SELECT id, title, author, genre, year, rating, available
+        FROM books
+        {where_clause}
+        ORDER BY {sort_col} {sort_dir}, id ASC
+        LIMIT ? OFFSET ?
+        """,
+        [*values, params.page_size, offset],
+    ).fetchall()
+
+    items = [
+        {
+            "id": row["id"],
+            "title": row["title"],
+            "author": row["author"],
+            "genre": row["genre"],
+            "year": row["year"],
+            "rating": row["rating"],
+            "available": bool(row["available"]),
+        }
+        for row in rows
+    ]
+    total_pages = math.ceil(total / params.page_size) if total > 0 else 0
+    return {
+        "items": items,
+        "total": total,
+        "page": params.page,
+        "page_size": params.page_size,
+        "total_pages": total_pages,
+    }

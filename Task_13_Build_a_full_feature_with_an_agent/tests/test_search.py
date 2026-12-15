@@ -7,7 +7,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.search import parse_search_params
+from app.db import get_connection, init_db
+from app.search import parse_search_params, search_books
+from app.seed import seed_books
 
 
 def test_parse_search_params_defaults() -> None:
@@ -64,3 +66,27 @@ def test_parse_search_params_valid_values() -> None:
 def test_parse_search_params_rejects_invalid_inputs(bad_args) -> None:
     with pytest.raises(ValueError):
         parse_search_params(bad_args)
+
+
+def test_search_books_filters_sorts_and_paginates() -> None:
+    conn = get_connection(":memory:")
+    init_db(conn)
+    seed_books(conn)
+
+    params = parse_search_params(
+        {
+            "genre": "technology",
+            "available": "true",
+            "min_rating": "4.5",
+            "sort": "rating",
+            "order": "desc",
+            "page": "1",
+            "page_size": "2",
+        }
+    )
+    result = search_books(conn, params)
+    assert result["total"] == 5
+    assert result["total_pages"] == 3
+    assert len(result["items"]) == 2
+    assert result["items"][0]["rating"] >= result["items"][1]["rating"]
+    assert all(b["genre"] == "Technology" and b["available"] for b in result["items"])
