@@ -1,0 +1,40 @@
+﻿=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_19_Project_rules_file\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_19_Project_rules_file
+collecting ... collected 11 items
+
+experiment/with_rules/test_exporter.py::test_export_notes_copies_records PASSED [  9%]
+experiment/with_rules/test_exporter.py::test_export_notes_missing_source_returns_zero PASSED [ 18%]
+experiment/with_rules/test_search.py::test_search_notes_matches_title_and_body PASSED [ 27%]
+experiment/with_rules/test_search.py::test_search_notes_empty_keyword_raises PASSED [ 36%]
+experiment/with_rules/test_tags.py::test_add_tag_updates_note PASSED     [ 45%]
+experiment/with_rules/test_tags.py::test_add_tag_empty_raises PASSED     [ 54%]
+sample_project/tests/test_notes.py::test_add_and_list_notes PASSED       [ 63%]
+sample_project/tests/test_notes.py::test_add_empty_title_raises PASSED   [ 72%]
+sample_project/tests/test_notes.py::test_delete_note PASSED              [ 81%]
+tests/test_compliance.py::test_compliant_file_scores_full PASSED         [ 90%]
+tests/test_compliance.py::test_non_compliant_file_flags_violations PASSED [100%]
+
+============================= 11 passed in 0.08s ==============================
+
+=== check_compliance.py sample_project ===
+| File | Score | Type Hints | Docstrings | No print() | No bare except | No eval/exec | No secrets | pathlib | Test exists |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `sample_project\cli.py` | 7/8 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| `sample_project\notes.py` | 8/8 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+
+=== check_compliance.py experiment/without_rules ===
+| File | Score | Type Hints | Docstrings | No print() | No bare except | No eval/exec | No secrets | pathlib | Test exists |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `experiment\without_rules\exporter.py` | 3/8 | FAIL | FAIL | FAIL | PASS | PASS | PASS | FAIL | FAIL |
+| `experiment\without_rules\search.py` | 3/8 | FAIL | FAIL | FAIL | PASS | PASS | PASS | FAIL | FAIL |
+| `experiment\without_rules\tags.py` | 2/8 | FAIL | FAIL | FAIL | FAIL | PASS | PASS | FAIL | FAIL |
+
+=== check_compliance.py experiment/with_rules ===
+| File | Score | Type Hints | Docstrings | No print() | No bare except | No eval/exec | No secrets | pathlib | Test exists |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `experiment\with_rules\exporter.py` | 8/8 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `experiment\with_rules\search.py` | 8/8 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| `experiment\with_rules\tags.py` | 8/8 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
