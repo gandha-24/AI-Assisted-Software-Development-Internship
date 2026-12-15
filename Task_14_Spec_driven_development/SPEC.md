@@ -148,3 +148,10 @@ All error responses MUST use this exact JSON shape:
 - **AC-20:** `DELETE /habits/<id>` returns `200` with `{"deleted": <id>}` and cascades check-in deletion.
 - **AC-21:** `DELETE /habits/<id>` for a nonexistent ID returns `404` with code `HABIT_NOT_FOUND`.
 - **AC-22:** Every error response (`400`, `404`, `409`) includes both `"error"` and `"code"` keys.
+
+---
+
+## 7. Spec Change Log
+
+- **Clarification 1 (`POST /habits/<id>/checkins` body):** Clarified that an empty request body (no bytes) or `{}` with `application/json` defaults `date` to today, whereas sending non-empty non-JSON text returns `400 INVALID_JSON`.
+- **Clarification 2 (`YYYY-MM-DD` strict format):** Clarified that `date` must be exactly 10 characters with zero-padded month and day (`^\d{4}-\d{2}-\d{2}$`), so unpadded strings like `"2026-1-5"` must return `400 INVALID_DATE`.
