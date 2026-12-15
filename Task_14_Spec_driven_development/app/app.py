@@ -39,6 +39,12 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH) -> Flask:
         if count >= MAX_HABITS:
             return jsonify({"error": "Maximum of 20 habits reached.", "code": "MAX_HABITS_REACHED"}), 400
 
+        existing = conn.execute(
+            "SELECT id FROM habits WHERE LOWER(name) = LOWER(?)", (clean_name,)
+        ).fetchone()
+        if existing is not None:
+            return jsonify({"error": "Habit already exists.", "code": "DUPLICATE_HABIT"}), 409
+
         today_str = date.today().isoformat()
         try:
             cursor = conn.execute(
