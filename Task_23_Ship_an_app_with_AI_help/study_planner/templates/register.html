@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Register - Study Planner{% endblock %}
+{% block content %}
+<h1>Create Account</h1>
+<form method="post" class="card-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username (3-30 letters, digits, underscore)</label>
+  <input id="username" name="username" required minlength="3" maxlength="30">
+  <label for="password">Password (10+ characters)</label>
+  <input id="password" name="password" type="password" required minlength="10">
+  <button type="submit" class="btn-primary">Register</button>
+</form>
+<p>Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>.</p>
+{% endblock %}

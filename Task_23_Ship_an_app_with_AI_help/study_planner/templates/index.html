@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Tasks - Study Planner{% endblock %}
+{% block content %}
+<h1>My Study Tasks</h1>
+<form method="post" action="{{ url_for('tasks.create_task') }}" class="task-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="title">Task</label>
+  <input id="title" name="title" required maxlength="100" placeholder="Review lecture notes">
+  <label for="due_date">Due Date</label>
+  <input id="due_date" name="due_date" type="date" required>
+  <label for="priority">Priority</label>
+  <select id="priority" name="priority">
+    <option value="low">Low</option>
+    <option value="medium" selected>Medium</option>
+    <option value="high">High</option>
+  </select>
+  <button type="submit" class="btn-primary">Add Task</button>
+</form>
+
+{% if tasks %}
+  <ul class="task-list">
+    {% for t in tasks %}
+      <li class="task-item {% if t.completed %}done{% endif %}">
+        <div>
+          <strong>{{ t.title }}</strong>
+          <span class="meta">Due {{ t.due_date }} | {{ t.priority }}</span>
+        </div>
+        <div class="actions">
+          <form method="post" action="{{ url_for('tasks.toggle_task', task_id=t.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-secondary">{% if t.completed %}Undo{% else %}Done{% endif %}</button>
+          </form>
+          <form method="post" action="{{ url_for('tasks.delete_task', task_id=t.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No study tasks yet. Add one above!</p>
+{% endif %}
+{% endblock %}

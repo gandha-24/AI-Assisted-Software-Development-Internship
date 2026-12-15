@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #1e293b; color: #ffffff; flex-wrap: wrap; gap: 8px; }
+.brand { font-weight: 700; font-size: 1.1rem; }
+.container { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.card-form, .task-form { display: grid; gap: 10px; background: #ffffff; padding: 16px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 20px; }
+input, select, button { padding: 8px 10px; font-size: 1rem; }
+.btn-primary { background: #1d4ed8; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
+.btn-secondary { background: #475569; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
+.btn-danger { background: #b91c1c; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
+.task-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.task-item { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex-wrap: wrap; gap: 8px; }
+.task-item.done strong { text-decoration: line-through; color: #64748b; }
+.actions { display: flex; gap: 8px; }
+.flash { padding: 10px; border-radius: 4px; margin-bottom: 12px; }
+.flash.error { background: #fee2e2; color: #991b1b; }
+.flash.success { background: #dcfce7; color: #166534; }
+.inline-form { display: flex; align-items: center; gap: 10px; }
