@@ -1,0 +1,1 @@
+"""Base expense splitter package."""
