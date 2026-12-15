@@ -1,0 +1,56 @@
+commit 756a5043783418a7b0669ce6f8030f908dd756fc
+Author: Gandha-24 <gandhaswaroopan@gmail.com>
+Date:   Tue Dec 15 19:34:45 2026 +0530
+
+    Task 13: Escape LIKE wildcards in book search query
+
+diff --git a/Task_13_Build_a_full_feature_with_an_agent/app/search.py b/Task_13_Build_a_full_feature_with_an_agent/app/search.py
+index 437d0b6..8197bb7 100644
+--- a/Task_13_Build_a_full_feature_with_an_agent/app/search.py
++++ b/Task_13_Build_a_full_feature_with_an_agent/app/search.py
+@@ -124,14 +124,21 @@ def parse_search_params(args: Mapping[str, str]) -> SearchParams:
+     )
+ 
+ 
++def _escape_like(text: str) -> str:
++    """Escape LIKE wildcards (\\, %, _) so literal queries stay literal."""
++    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
++
++
+ def search_books(conn: sqlite3.Connection, params: SearchParams) -> dict[str, Any]:
+     """Run a parameterised filtered, sorted, and paginated query against books."""
+     conditions: list[str] = []
+     values: list[Any] = []
+ 
+     if params.q:
+-        pattern = f"%{params.q.lower()}%"
+-        conditions.append("(LOWER(title) LIKE ? OR LOWER(author) LIKE ?)")
++        pattern = f"%{_escape_like(params.q.lower())}%"
++        conditions.append(
++            "(LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(author) LIKE ? ESCAPE '\\')"
++        )
+         values.extend([pattern, pattern])
+ 
+     if params.genre:
+diff --git a/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py b/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
+index 442043a..a77077c 100644
+--- a/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
++++ b/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
+@@ -150,3 +150,17 @@ def test_index_contains_search_filter_controls_wired_to_api() -> None:
+     assert 'id="search-form"' in html
+     assert 'fetch("/books/search?"' in html
+     assert 'id="min-rating"' in html
++
++
++def test_search_escapes_like_wildcards() -> None:
++    app = create_app(":memory:")
++    app.config["TESTING"] = True
++    client = app.test_client()
++
++    percent_resp = client.get("/books/search?q=%25")
++    assert percent_resp.status_code == 200
++    assert percent_resp.get_json()["total"] == 0
++
++    underscore_resp = client.get("/books/search?q=_")
++    assert underscore_resp.status_code == 200
++    assert underscore_resp.get_json()["total"] == 0
