@@ -139,3 +139,14 @@ def test_search_endpoint_available_false_year_max_and_page_beyond_end() -> None:
     ep = empty_page.get_json()
     assert ep["total"] == 40
     assert ep["items"] == []
+
+
+def test_index_contains_search_filter_controls_wired_to_api() -> None:
+    app = create_app(":memory:")
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    html = client.get("/").get_data(as_text=True)
+    assert 'id="search-form"' in html
+    assert 'fetch("/books/search?"' in html
+    assert 'id="min-rating"' in html
