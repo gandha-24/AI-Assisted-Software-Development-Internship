@@ -107,3 +107,35 @@ def test_search_endpoint_returns_matching_books_and_400_on_bad_params() -> None:
     bad_resp = client.get("/books/search?sort=drop_table")
     assert bad_resp.status_code == 400
     assert "error" in bad_resp.get_json()
+
+
+def test_search_endpoint_sql_injection_payloads_treated_as_literal() -> None:
+    app = create_app(":memory:")
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    resp = client.get("/books/search?q=' OR '1'='1")
+    assert resp.status_code == 200
+    assert resp.get_json()["total"] == 0
+
+    genre_resp = client.get("/books/search?genre=Fiction' OR '1'='1")
+    assert genre_resp.status_code == 200
+    assert genre_resp.get_json()["total"] == 0
+
+
+def test_search_endpoint_available_false_year_max_and_page_beyond_end() -> None:
+    app = create_app(":memory:")
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    unavail = client.get("/books/search?available=false&year_max=2015")
+    assert unavail.status_code == 200
+    data = unavail.get_json()
+    assert data["total"] > 0
+    assert all((not b["available"]) and b["year"] <= 2015 for b in data["items"])
+
+    empty_page = client.get("/books/search?page=99&page_size=10")
+    assert empty_page.status_code == 200
+    ep = empty_page.get_json()
+    assert ep["total"] == 40
+    assert ep["items"] == []
