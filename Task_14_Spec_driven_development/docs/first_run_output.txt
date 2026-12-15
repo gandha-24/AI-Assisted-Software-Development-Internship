@@ -1,0 +1,107 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_14_Spec_driven_development\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev
+collecting ... collected 22 items
+
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_01_create_habit_success PASSED [  4%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_02_create_habit_trims_whitespace PASSED [  9%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_03_create_habit_boundary_lengths_1_and_50 PASSED [ 13%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_04_create_habit_rejects_empty_and_over_50_chars PASSED [ 18%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_05_create_habit_rejects_non_json PASSED [ 22%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_06_create_habit_rejects_case_insensitive_duplicate FAILED [ 27%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_07_create_habit_enforces_max_20_habits PASSED [ 31%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_08_list_habits_returns_list_and_count PASSED [ 36%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_09_get_habit_detail_includes_sorted_checkins PASSED [ 40%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_10_get_nonexistent_habit_returns_404 PASSED [ 45%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_11_checkin_with_date_returns_201 PASSED [ 50%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_12_checkin_without_date_defaults_to_today PASSED [ 54%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_13_checkin_nonexistent_habit_returns_404 PASSED [ 59%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_14_checkin_rejects_malformed_or_non_padded_dates FAILED [ 63%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_15_checkin_rejects_future_date PASSED [ 68%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_16_checkin_rejects_duplicate_date PASSED [ 72%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_17_streak_counts_consecutive_days_ending_today PASSED [ 77%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_18_streak_alive_when_checked_in_yesterday_not_today FAILED [ 81%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_19_streak_resets_across_gap_day PASSED [ 86%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_20_delete_habit_cascades_checkins PASSED [ 90%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_21_delete_nonexistent_habit_returns_404_with_code FAILED [ 95%]
+Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_22_error_responses_include_error_and_code_keys FAILED [100%]
+
+================================== FAILURES ===================================
+_________ test_ac_06_create_habit_rejects_case_insensitive_duplicate __________
+
+client = (<FlaskClient <Flask 'app.app'>>, <sqlite3.Connection object at 0x000002B1D89EB970>)
+
+    def test_ac_06_create_habit_rejects_case_insensitive_duplicate(client) -> None:
+        c, _ = client
+        assert c.post("/habits", json={"name": "Read"}).status_code == 201
+        dup = c.post("/habits", json={"name": "  read  "})
+>       assert dup.status_code == 409
+E       assert 201 == 409
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+
+Task_14_Spec_driven_development\tests\test_spec_conformance.py:66: AssertionError
+__________ test_ac_14_checkin_rejects_malformed_or_non_padded_dates ___________
+
+client = (<FlaskClient <Flask 'app.app'>>, <sqlite3.Connection object at 0x000002B1D7BE76A0>)
+
+    def test_ac_14_checkin_rejects_malformed_or_non_padded_dates(client) -> None:
+        c, _ = client
+        c.post("/habits", json={"name": "Walk"})
+        for bad_date in ("2026-13-01", "15-12-2026", "2026-1-5", "today"):
+            resp = c.post("/habits/1/checkins", json={"date": bad_date})
+>           assert resp.status_code == 400
+E           assert 201 == 400
+E            +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+
+Task_14_Spec_driven_development\tests\test_spec_conformance.py:139: AssertionError
+_________ test_ac_18_streak_alive_when_checked_in_yesterday_not_today _________
+
+client = (<FlaskClient <Flask 'app.app'>>, <sqlite3.Connection object at 0x000002B1D8AA6890>)
+
+    def test_ac_18_streak_alive_when_checked_in_yesterday_not_today(client) -> None:
+        c, _ = client
+        c.post("/habits", json={"name": "Read Notes"})
+        for offset in (2, 1):
+            d = (date.today() - timedelta(days=offset)).isoformat()
+            c.post("/habits/1/checkins", json={"date": d})
+>       assert c.get("/habits/1").get_json()["current_streak"] == 2
+E       assert 0 == 2
+
+Task_14_Spec_driven_development\tests\test_spec_conformance.py:177: AssertionError
+__________ test_ac_21_delete_nonexistent_habit_returns_404_with_code __________
+
+client = (<FlaskClient <Flask 'app.app'>>, <sqlite3.Connection object at 0x000002B1D89EA110>)
+
+    def test_ac_21_delete_nonexistent_habit_returns_404_with_code(client) -> None:
+        c, _ = client
+        resp = c.delete("/habits/999")
+        assert resp.status_code == 404
+>       assert resp.get_json()["code"] == "HABIT_NOT_FOUND"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'code'
+
+Task_14_Spec_driven_development\tests\test_spec_conformance.py:202: KeyError
+___________ test_ac_22_error_responses_include_error_and_code_keys ____________
+
+client = (<FlaskClient <Flask 'app.app'>>, <sqlite3.Connection object at 0x000002B1D8AA6D40>)
+
+    def test_ac_22_error_responses_include_error_and_code_keys(client) -> None:
+        c, _ = client
+        for resp in (
+            c.post("/habits", json={"name": ""}),
+            c.get("/habits/999"),
+            c.delete("/habits/999"),
+        ):
+            body = resp.get_json()
+>           assert "error" in body and "code" in body
+E           AssertionError: assert ('error' in {'error': 'Habit not found.'} and 'code' in {'error': 'Habit not found.'})
+
+Task_14_Spec_driven_development\tests\test_spec_conformance.py:213: AssertionError
+=========================== short test summary info ===========================
+FAILED Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_06_create_habit_rejects_case_insensitive_duplicate
+FAILED Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_14_checkin_rejects_malformed_or_non_padded_dates
+FAILED Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_18_streak_alive_when_checked_in_yesterday_not_today
+FAILED Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_21_delete_nonexistent_habit_returns_404_with_code
+FAILED Task_14_Spec_driven_development/tests/test_spec_conformance.py::test_ac_22_error_responses_include_error_and_code_keys
+======================== 5 failed, 17 passed in 0.39s =========================
