@@ -1,0 +1,15 @@
+# Python vs. JavaScript Behaviour Differences – Task 16
+
+On the first run (`docs/first_comparison.txt`), **14 of 44** shared cases differed between `python/app.py` and the initial `javascript/app.js` translation. Every real difference and its resolution are documented below.
+
+| Function | Cases | Python Result | Initial JS Result | Cause | Decision |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `int_div_mod` | `c02` (`-7, 3`), `c03` (`7, -3`) | `{"quotient": -3, "remainder": 2}` / `{-3, -2}` | `{"quotient": -2, "remainder": -1}` / `{-2, 1}` | Python `//` and `%` use floor division; JS `Math.trunc` and `%` truncate toward zero | **Fixed in JS** using `Math.floor(a / b)` and `a - q * b` (`46bd3f3`) |
+| `round_half` | `c05` (`2.5`) | `2` | `3` | Python `round()` uses round-half-to-even (banker's rounding); JS `Math.round()` rounds `.5` toward `+Infinity` | **Fixed in JS** with a half-to-even rounding helper (`46bd3f3`) |
+| `split_and_trim` | `c13` (`"  alpha   beta\tgamma  "`), `c15` (`"   "`) | `["alpha", "beta", "gamma"]`, `[]` | `["", "alpha", "beta", "gamma", ""]`, `["", ""]` | Python `str.split()` trims outer whitespace and omits empties; JS `split(/\s+/)` keeps leading/trailing empty tokens | **Fixed in JS** by calling `.trim()` first and returning `[]` when empty (`b30af5e`) |
+| `unicode_length_and_reverse` | `c18` (`"🚀ab"`) | `{"length": 3, "reversed": "ba🚀"}` | `{"length": 4, "reversed": "ba\ude80\ud83d"}` | JS `.length` and `.split("")` split UTF-16 surrogate pairs, producing invalid lone surrogates (which also crashed `compare.py` UTF-8 output) | **Fixed in JS** with `Array.from(text)` (`cd39f96`) and escaped lone surrogates in `compare.py` (`74f74ff`) |
+| `sort_numbers` | `c25`, `c26`, `c27` | `[-5, 1, 2, 10, 20]`, `[-100, -10, -2, 0, 5]` | `[-5, 1, 10, 2, 20]`, `[-10, -100, -2, 0, 5]` | Default `Array.prototype.sort()` compares elements as strings lexicographically | **Fixed in JS** using numeric comparator `(a, b) => a - b` (`b30af5e`) |
+| `object_key_order_and_lookup` | `c33`, `c34` | `["2", "1", "x"]`, `["b", "10", "2", "a"]` | `["1", "2", "x"]`, `["2", "10", "b", "a"]` | Plain JS objects reorder non-negative integer-like string keys numerically before other string keys | **Fixed in JS** using `Map` instead of `{}` (`30d4100`) |
+| `check_truthiness` | `c37` (`[]`), `c38` (`{}`) | `false`, `false` | `true`, `true` | In Python empty containers are falsy; in JS all objects and arrays are truthy | **Fixed in JS** with explicit `Array.isArray`/`Object.keys` length check (`cd39f96`) |
+| `big_factorial` | `c43` (`25`) | `"15511210043330985984000000"` | `"1.5511210043330986e+25"` | JS `Number` is 64-bit IEEE-754 float and loses precision above `Number.MAX_SAFE_INTEGER` (`2^53 - 1`) | **Fixed in JS** using `BigInt` (`1n`, `BigInt(n)`) (`30d4100`) |
+| `date_add_and_weekday` | `c29`–`c31` | Same outputs on UTC/IST test run | Same outputs locally, but local `new Date(y, m-1, d)` is DST-sensitive | Local JS `Date` constructor applies host timezone/DST rules | **Hardened in JS** using `Date.UTC` and `getUTC*` getters (`cd39f96`) |
