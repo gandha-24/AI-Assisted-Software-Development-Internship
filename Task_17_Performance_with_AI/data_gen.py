@@ -34,11 +34,13 @@ def generate_int_list(size: int, seed: int = 42) -> list[int]:
 
 
 def generate_text(word_count: int, seed: int = 42) -> str:
-    """Generate a seeded text block containing repeated lowercase/mixed-case/unicode words."""
+    """Generate a seeded text block with repeated and high-cardinality words."""
     rng = random.Random(seed)
+    vocab_size = max(len(SAMPLE_WORDS), word_count // 3)
+    vocab = SAMPLE_WORDS + [f"term{i}" for i in range(vocab_size)]
     tokens = []
     for _ in range(word_count):
-        word = rng.choice(SAMPLE_WORDS)
+        word = rng.choice(vocab)
         if rng.random() < 0.25:
             word = word.capitalize()
         tokens.append(word)
