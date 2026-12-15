@@ -13,27 +13,31 @@ body {
 }
 
 .muted-note {
-  color: #9aa0a6;
+  color: #595959;
 }
 
 .btn-primary {
-  background-color: #76b5ff;
+  background-color: #1d4ed8;
   color: #ffffff;
   border: none;
   padding: 8px 16px;
 }
 
 .card {
+  display: block;
   margin: 16px 0;
   padding: 12px;
-  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #1f2937;
+  border: 1px solid #6b7280;
   cursor: pointer;
 }
 
-a:focus,
-button:focus,
-input:focus {
-  outline: none;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
 }
 
 table {

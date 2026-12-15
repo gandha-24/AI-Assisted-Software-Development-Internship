@@ -13,3 +13,8 @@ def test_contrast_ratio_checks() -> None:
 def test_before_site_reports_seeded_issues() -> None:
     findings = audit_site(Path("site/before"))
     assert len(findings) == 12
+
+
+def test_after_site_has_zero_static_issues() -> None:
+    findings = audit_site(Path("site/after"))
+    assert findings == []
