@@ -15,7 +15,7 @@
     <h1>Upcoming Student Workshops</h1>
     <p class="muted-note">Register early because seats fill quickly every semester.</p>
 
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='80'%3E%3Crect width='320' height='80' fill='%23234567'/%3E%3Ctext x='20' y='45' fill='white' font-size='18'%3EWorkshop Banner%3C/text%3E%3C/svg%3E">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='80'%3E%3Crect width='320' height='80' fill='%23234567'/%3E%3Ctext x='20' y='45' fill='white' font-size='18'%3EWorkshop Banner%3C/text%3E%3C/svg%3E" alt="Student Workshop Series Banner">
 
     <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='4'%3E%3Crect width='320' height='4' fill='%23cccccc'/%3E%3C/svg%3E" alt="">
 
@@ -44,10 +44,11 @@
       View Workshop Location Details
     </div>
 
-    <p>For full rules, <a href="#rules">click here</a>.</p>
+    <p>Read the <a href="#rules">workshop registration rules and eligibility guidelines</a>.</p>
 
     <form>
-      <input type="email" name="email" placeholder="Enter student email">
+      <label for="student-email">Student Email</label>
+      <input id="student-email" type="email" name="email" placeholder="student@example.edu">
       <button type="submit" class="btn-primary">Join</button>
     </form>
   </main>
