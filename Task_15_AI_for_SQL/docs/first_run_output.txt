@@ -1,0 +1,89 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_15_AI_for_SQL\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev
+collecting ... collected 10 items
+
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q01] PASSED [ 10%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q02] PASSED [ 20%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q03] PASSED [ 30%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q04] PASSED [ 40%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q05] PASSED [ 50%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q06] FAILED [ 60%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q07] PASSED [ 70%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q08] PASSED [ 80%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q09] FAILED [ 90%]
+Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q10] FAILED [100%]
+
+================================== FAILURES ===================================
+______________ test_query_matches_hand_calculated_expected[q06] _______________
+
+shop_conn = <sqlite3.Connection object at 0x000001D478C0C9A0>, query_key = 'q06'
+sql_path = WindowsPath('D:/Projects/AI Assisted S. Dev/Task_15_AI_for_SQL/queries/06_revenue_per_category.sql')
+
+    @pytest.mark.parametrize("query_key,sql_path", QUERY_CASES, ids=[k for k, _ in QUERY_CASES])
+    def test_query_matches_hand_calculated_expected(shop_conn, query_key: str, sql_path: Path) -> None:
+        expected = json.loads((EXPECTED_DIR / f"{query_key}.json").read_text(encoding="utf-8"))
+        actual = execute_query_file(shop_conn, sql_path)
+>       assert actual == expected
+E       AssertionError: assert [{'category':...enue': 159.0}] == [{'category':...enue': 159.0}]
+E         
+E         At index 0 diff: {'category': 'Electronics', 'total_units': 9, 'revenue': 495.0} != {'category': 'Electronics', 'total_units': 6, 'revenue': 270.0}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               {
+E                   'category': 'Electronics',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+Task_15_AI_for_SQL\tests\test_queries.py:39: AssertionError
+______________ test_query_matches_hand_calculated_expected[q09] _______________
+
+shop_conn = <sqlite3.Connection object at 0x000001D478C0C9A0>, query_key = 'q09'
+sql_path = WindowsPath('D:/Projects/AI Assisted S. Dev/Task_15_AI_for_SQL/queries/09_top_product_per_category.sql')
+
+    @pytest.mark.parametrize("query_key,sql_path", QUERY_CASES, ids=[k for k, _ in QUERY_CASES])
+    def test_query_matches_hand_calculated_expected(shop_conn, query_key: str, sql_path: Path) -> None:
+        expected = json.loads((EXPECTED_DIR / f"{query_key}.json").read_text(encoding="utf-8"))
+        actual = execute_query_file(shop_conn, sql_path)
+>       assert actual == expected
+E       AssertionError: assert [{'category':...al_units': 7}] == [{'category':...al_units': 7}]
+E         
+E         At index 1 diff: {'category': 'Electronics', 'product_id': 1, 'product_name': 'USB-C Hub', 'total_units': 3} != {'category': 'Electronics', 'product_id': 2, 'product_name': 'Wireless Mouse', 'total_units': 3}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               {
+E                   'category': 'Accessories',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+Task_15_AI_for_SQL\tests\test_queries.py:39: AssertionError
+______________ test_query_matches_hand_calculated_expected[q10] _______________
+
+shop_conn = <sqlite3.Connection object at 0x000001D478C0C9A0>, query_key = 'q10'
+sql_path = WindowsPath('D:/Projects/AI Assisted S. Dev/Task_15_AI_for_SQL/queries/10_customer_ltv_tiers.sql')
+
+    @pytest.mark.parametrize("query_key,sql_path", QUERY_CASES, ids=[k for k, _ in QUERY_CASES])
+    def test_query_matches_hand_calculated_expected(shop_conn, query_key: str, sql_path: Path) -> None:
+        expected = json.loads((EXPECTED_DIR / f"{query_key}.json").read_text(encoding="utf-8"))
+        actual = execute_query_file(shop_conn, sql_path)
+>       assert actual == expected
+E       AssertionError: assert [{'customer_i...d': 0.0, ...}] == [{'customer_i...d': 0.0, ...}]
+E         
+E         At index 0 diff: {'customer_id': 1, 'name': 'Customer A', 'order_count': 4, 'total_spend': 234.0, 'ltv_tier': 'Gold'} != {'customer_id': 1, 'name': 'Customer A', 'order_count': 3, 'total_spend': 234.0, 'ltv_tier': 'Gold'}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               {
+E                   'customer_id': 1,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+Task_15_AI_for_SQL\tests\test_queries.py:39: AssertionError
+=========================== short test summary info ===========================
+FAILED Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q06]
+FAILED Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q09]
+FAILED Task_15_AI_for_SQL/tests/test_queries.py::test_query_matches_hand_calculated_expected[q10]
+========================= 3 failed, 7 passed in 0.23s =========================
