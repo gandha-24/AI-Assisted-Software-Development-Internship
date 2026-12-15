@@ -1,0 +1,7 @@
+store,medicine,batch,expiry_date,quantity
+Store 1 - Main,Amoxicillin 500mg,B104,2027-01-10,45
+Store 2 - North,Insulin Glargine,C219,2027-01-05,12
+Store 3 - East,Paracetamol 650mg,P882,2027-01-22,120
+Store 4 - West,Azithromycin 250mg,A410,2027-02-02,30
+Store 5 - South,Cetirizine 10mg,Z901,2027-01-18,60
+Store 1 - Main,Metformin 500mg,M330,2027-02-14,80
