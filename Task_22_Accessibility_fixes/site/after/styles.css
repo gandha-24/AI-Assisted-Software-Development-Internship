@@ -41,7 +41,9 @@ table {
   margin: 12px 0;
 }
 
+th,
 td {
   border: 1px solid #d1d5db;
   padding: 6px 12px;
+  text-align: left;
 }
