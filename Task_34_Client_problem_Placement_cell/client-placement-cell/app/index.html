@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Placement Shortlist Portal (Made-up Sample)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; }
+    .filters { display: flex; gap: 12px; margin-bottom: 14px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #1e293b; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Placement Shortlist Portal (Sample Data)</h1>
+  <div class="filters">
+    <label>Min CGPA: <input id="cgpa" type="number" step="0.1" value="0" oninput="filterRows()"></label>
+    <label>Skill: <input id="skill" type="text" placeholder="e.g. Python" oninput="filterRows()"></label>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>CGPA</th><th>Arrears</th><th>Skills</th><th>Verified</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>P201</td><td>Karthik R</td><td>8.6</td><td>0</td><td>Python, SQL</td><td>Yes</td></tr>
+      <tr><td>P202</td><td>Sneha T</td><td>7.9</td><td>0</td><td>Java, React</td><td>Yes</td></tr>
+      <tr><td>P203</td><td>Vikram N</td><td>8.2</td><td>1</td><td>Python, Flask</td><td>No</td></tr>
+      <tr><td>P204</td><td>Pooja L</td><td>9.1</td><td>0</td><td>Python, ML, SQL</td><td>Yes</td></tr>
+      <tr><td>P205</td><td>Arjun D</td><td>7.1</td><td>0</td><td>HTML, CSS, JS</td><td>Yes</td></tr>
+      <tr><td>P206</td><td>Nisha G</td><td>8.4</td><td>0</td><td>SQL, PowerBI</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <script>
+    function filterRows() {
+      const minC = parseFloat(document.getElementById('cgpa').value) || 0;
+      const sk = document.getElementById('skill').value.trim().toLowerCase();
+      document.querySelectorAll('#rows tr').forEach(tr => {
+        const c = parseFloat(tr.children[2].textContent);
+        const s = tr.children[4].textContent.toLowerCase();
+        tr.style.display = (c >= minC && (!sk || s.includes(sk))) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

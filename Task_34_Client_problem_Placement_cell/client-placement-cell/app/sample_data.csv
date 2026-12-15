@@ -1,0 +1,7 @@
+student_id,name,cgpa,arrears,skills,marks_verified
+P201,Karthik R,8.6,0,"Python, SQL",Yes
+P202,Sneha T,7.9,0,"Java, React",Yes
+P203,Vikram N,8.2,1,"Python, Flask",No
+P204,Pooja L,9.1,0,"Python, ML, SQL",Yes
+P205,Arjun D,7.1,0,"HTML, CSS, JS",Yes
+P206,Nisha G,8.4,0,"SQL, PowerBI",No
