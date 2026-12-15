@@ -1,0 +1,6 @@
+sku,name,category,qty,unit_price,discount_pct
+A101,Notebook,Stationery,10,2.50,0
+A102,Gel Pen,Stationery,25,1.20,10
+B201,USB Cable,Electronics,5,8.99,0
+B202,Mouse Pad,Electronics,0,5.00,0
+C301,Desk Lamp,Office,2,24.50,15

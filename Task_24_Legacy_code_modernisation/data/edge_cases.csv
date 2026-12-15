@@ -1,0 +1,9 @@
+sku,name,category,qty,unit_price,discount_pct
+X001,Broken Price,Misc,3,abc,0
+X002,Negative Qty,Misc,-2,4.00,0
+,Missing SKU,Misc,4,3.00,0
+X003,Penny Rounding,Misc,3,0.335,0
+X004,Empty Discount,Misc,2,10.00,
+# Comment line should be skipped
+X005,Duplicate SKU,Misc,1,5.00,0
+X005,Duplicate SKU,Misc,2,5.00,0
