@@ -150,3 +150,17 @@ def test_index_contains_search_filter_controls_wired_to_api() -> None:
     assert 'id="search-form"' in html
     assert 'fetch("/books/search?"' in html
     assert 'id="min-rating"' in html
+
+
+def test_search_escapes_like_wildcards() -> None:
+    app = create_app(":memory:")
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    percent_resp = client.get("/books/search?q=%25")
+    assert percent_resp.status_code == 200
+    assert percent_resp.get_json()["total"] == 0
+
+    underscore_resp = client.get("/books/search?q=_")
+    assert underscore_resp.status_code == 200
+    assert underscore_resp.get_json()["total"] == 0

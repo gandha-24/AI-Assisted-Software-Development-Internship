@@ -124,14 +124,21 @@ def parse_search_params(args: Mapping[str, str]) -> SearchParams:
     )
 
 
+def _escape_like(text: str) -> str:
+    """Escape LIKE wildcards (\\, %, _) so literal queries stay literal."""
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def search_books(conn: sqlite3.Connection, params: SearchParams) -> dict[str, Any]:
     """Run a parameterised filtered, sorted, and paginated query against books."""
     conditions: list[str] = []
     values: list[Any] = []
 
     if params.q:
-        pattern = f"%{params.q.lower()}%"
-        conditions.append("(LOWER(title) LIKE ? OR LOWER(author) LIKE ?)")
+        pattern = f"%{_escape_like(params.q.lower())}%"
+        conditions.append(
+            "(LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(author) LIKE ? ESCAPE '\\')"
+        )
         values.extend([pattern, pattern])
 
     if params.genre:

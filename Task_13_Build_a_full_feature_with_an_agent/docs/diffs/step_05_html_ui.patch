@@ -1,0 +1,202 @@
+commit 7fee1efc2f1a68312da010fd1000a2dda706da55
+Author: Gandha-24 <gandhaswaroopan@gmail.com>
+Date:   Tue Dec 15 19:34:26 2026 +0530
+
+    Task 13: Wire search and filter controls in HTML UI
+
+diff --git a/Task_13_Build_a_full_feature_with_an_agent/app/templates/index.html b/Task_13_Build_a_full_feature_with_an_agent/app/templates/index.html
+index 7107bfe..697ee70 100644
+--- a/Task_13_Build_a_full_feature_with_an_agent/app/templates/index.html
++++ b/Task_13_Build_a_full_feature_with_an_agent/app/templates/index.html
+@@ -5,18 +5,79 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Book Catalogue</title>
+   <style>
+-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
++    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
+     h1 { margin-bottom: 0.5rem; }
+-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
++    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; background: #f8fafc; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 1rem; }
++    .controls label { display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 600; gap: 0.25rem; }
++    .controls input, .controls select, .controls button { padding: 0.45rem; font-size: 0.9rem; }
++    .actions { display: flex; gap: 0.5rem; align-items: end; }
++    .status-bar { margin-top: 0.75rem; font-size: 0.9rem; color: #475569; }
++    .error-msg { color: #b91c1c; font-weight: 600; }
++    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+     th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.75rem; text-align: left; }
+     th { background: #f1f5f9; }
+     .badge-yes { color: #166534; font-weight: 600; }
+     .badge-no { color: #991b1b; font-weight: 600; }
++    .pager { display: flex; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+   </style>
+ </head>
+ <body>
+   <h1>Book Catalogue</h1>
+-  <p>Browse our made-up collection of books.</p>
++  <p>Browse and filter our made-up collection of books.</p>
++
++  <form id="search-form" class="controls">
++    <label>Search (Title/Author)
++      <input id="q" type="text" placeholder="e.g. Python or Author Eight">
++    </label>
++    <label>Genre
++      <select id="genre">
++        <option value="">All Genres</option>
++        <option value="Fiction">Fiction</option>
++        <option value="Technology">Technology</option>
++        <option value="Sci-Fi">Sci-Fi</option>
++        <option value="Mystery">Mystery</option>
++        <option value="Fantasy">Fantasy</option>
++        <option value="Science">Science</option>
++        <option value="History">History</option>
++        <option value="Biography">Biography</option>
++      </select>
++    </label>
++    <label>Year Min
++      <input id="year-min" type="number" min="1450" max="2100" placeholder="2010">
++    </label>
++    <label>Year Max
++      <input id="year-max" type="number" min="1450" max="2100" placeholder="2025">
++    </label>
++    <label>Min Rating
++      <input id="min-rating" type="number" step="0.1" min="0" max="5" placeholder="4.0">
++    </label>
++    <label>Availability
++      <select id="available">
++        <option value="">All</option>
++        <option value="true">Available Only</option>
++        <option value="false">Checked Out</option>
++      </select>
++    </label>
++    <label>Sort By
++      <select id="sort">
++        <option value="title">Title</option>
++        <option value="year">Year</option>
++        <option value="rating">Rating</option>
++      </select>
++    </label>
++    <label>Order
++      <select id="order">
++        <option value="asc">Ascending</option>
++        <option value="desc">Descending</option>
++      </select>
++    </label>
++    <div class="actions">
++      <button type="submit">Apply Filters</button>
++      <button type="button" id="reset-btn">Reset</button>
++    </div>
++  </form>
++
++  <div id="status-bar" class="status-bar">Showing all {{ books|length }} books.</div>
+ 
+   <table id="books-table">
+     <thead>
+@@ -46,5 +107,89 @@
+       {% endfor %}
+     </tbody>
+   </table>
++
++  <div class="pager">
++    <button type="button" id="prev-btn" disabled>Previous</button>
++    <span id="page-info">Page 1</span>
++    <button type="button" id="next-btn" disabled>Next</button>
++  </div>
++
++  <script>
++    let currentPage = 1;
++    const pageSize = 10;
++
++    function buildCell(text, className) {
++      const td = document.createElement("td");
++      td.textContent = text;
++      if (className) td.className = className;
++      return td;
++    }
++
++    async function runSearch(page) {
++      currentPage = page;
++      const params = new URLSearchParams();
++      const fields = [
++        ["q", "q"],
++        ["genre", "genre"],
++        ["year_min", "year-min"],
++        ["year_max", "year-max"],
++        ["min_rating", "min-rating"],
++        ["available", "available"],
++        ["sort", "sort"],
++        ["order", "order"]
++      ];
++      for (const [paramName, elId] of fields) {
++        const val = document.getElementById(elId).value.trim();
++        if (val !== "") params.set(paramName, val);
++      }
++      params.set("page", String(currentPage));
++      params.set("page_size", String(pageSize));
++
++      const statusEl = document.getElementById("status-bar");
++      const tbody = document.getElementById("books-body");
++
++      const resp = await fetch("/books/search?" + params.toString());
++      const data = await resp.json();
++      if (!resp.ok) {
++        statusEl.textContent = data.error || "Invalid search parameters.";
++        statusEl.className = "status-bar error-msg";
++        return;
++      }
++
++      statusEl.className = "status-bar";
++      statusEl.textContent = `Found ${data.total} matching book(s).`;
++      tbody.innerHTML = "";
++      for (const b of data.items) {
++        const tr = document.createElement("tr");
++        tr.appendChild(buildCell(String(b.id)));
++        tr.appendChild(buildCell(b.title));
++        tr.appendChild(buildCell(b.author));
++        tr.appendChild(buildCell(b.genre));
++        tr.appendChild(buildCell(String(b.year)));
++        tr.appendChild(buildCell(Number(b.rating).toFixed(1)));
++        tr.appendChild(buildCell(b.available ? "Yes" : "No", b.available ? "badge-yes" : "badge-no"));
++        tbody.appendChild(tr);
++      }
++      const totalPages = Math.max(1, data.total_pages);
++      document.getElementById("page-info").textContent = `Page ${data.page} of ${totalPages}`;
++      document.getElementById("prev-btn").disabled = data.page <= 1;
++      document.getElementById("next-btn").disabled = data.page >= data.total_pages;
++    }
++
++    document.getElementById("search-form").addEventListener("submit", (e) => {
++      e.preventDefault();
++      runSearch(1);
++    });
++    document.getElementById("reset-btn").addEventListener("click", () => {
++      document.getElementById("search-form").reset();
++      runSearch(1);
++    });
++    document.getElementById("prev-btn").addEventListener("click", () => {
++      if (currentPage > 1) runSearch(currentPage - 1);
++    });
++    document.getElementById("next-btn").addEventListener("click", () => {
++      runSearch(currentPage + 1);
++    });
++  </script>
+ </body>
+ </html>
+diff --git a/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py b/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
+index 1b94cbf..442043a 100644
+--- a/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
++++ b/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
+@@ -139,3 +139,14 @@ def test_search_endpoint_available_false_year_max_and_page_beyond_end() -> None:
+     ep = empty_page.get_json()
+     assert ep["total"] == 40
+     assert ep["items"] == []
++
++
++def test_index_contains_search_filter_controls_wired_to_api() -> None:
++    app = create_app(":memory:")
++    app.config["TESTING"] = True
++    client = app.test_client()
++
++    html = client.get("/").get_data(as_text=True)
++    assert 'id="search-form"' in html
++    assert 'fetch("/books/search?"' in html
++    assert 'id="min-rating"' in html
