@@ -1,0 +1,25 @@
+=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_17_Performance_with_AI\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_17_Performance_with_AI
+collecting ... collected 4 items
+
+tests/test_correctness.py::test_slow_baseline_edge_cases_sanity PASSED   [ 25%]
+tests/test_correctness.py::test_optimised_find_duplicates_if_present PASSED [ 50%]
+tests/test_correctness.py::test_optimised_word_frequency_if_present PASSED [ 75%]
+tests/test_correctness.py::test_optimised_top_k_pairs_sum_if_present PASSED [100%]
+
+============================== 4 passed in 0.04s ==============================
+
+=== python benchmark.py ===
+=== BEFORE vs AFTER BENCHMARK (7-run median) ===
+find_duplicates    | size=  200 | slow=0.000304s | opt=0.000013s | speedup=22.5x
+find_duplicates    | size=  800 | slow=0.005723s | opt=0.000070s | speedup=82.3x
+find_duplicates    | size= 2000 | slow=0.039045s | opt=0.000203s | speedup=192.6x
+word_frequency     | size=  500 | slow=0.001217s | opt=0.000107s | speedup=11.4x
+word_frequency     | size= 2000 | slow=0.017346s | opt=0.000506s | speedup=34.3x
+word_frequency     | size= 5000 | slow=0.093414s | opt=0.001306s | speedup=71.5x
+top_k_pairs_sum    | size=  200 | slow=0.007770s | opt=0.000245s | speedup=31.8x
+top_k_pairs_sum    | size=  600 | slow=0.086412s | opt=0.000808s | speedup=106.9x
+top_k_pairs_sum    | size= 1200 | slow=0.564693s | opt=0.001924s | speedup=293.4x
