@@ -77,7 +77,7 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH) -> Flask:
     def delete_habit(habit_id: int) -> tuple[Response, int]:
         row = conn.execute("SELECT * FROM habits WHERE id = ?", (habit_id,)).fetchone()
         if row is None:
-            return jsonify({"error": "Habit not found."}), 404
+            return jsonify({"error": "Habit not found.", "code": "HABIT_NOT_FOUND"}), 404
         conn.execute("DELETE FROM habits WHERE id = ?", (habit_id,))
         conn.commit()
         return jsonify({"deleted": habit_id}), 200
