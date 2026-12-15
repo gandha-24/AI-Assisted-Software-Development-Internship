@@ -1,0 +1,47 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  margin: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  background-color: #f3f4f6;
+}
+
+.muted-note {
+  color: #9aa0a6;
+}
+
+.btn-primary {
+  background-color: #76b5ff;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+}
+
+.card {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+}
+
+a:focus,
+button:focus,
+input:focus {
+  outline: none;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+td {
+  border: 1px solid #d1d5db;
+  padding: 6px 12px;
+}
