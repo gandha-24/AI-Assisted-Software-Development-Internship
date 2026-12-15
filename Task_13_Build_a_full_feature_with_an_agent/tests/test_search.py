@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from app.app import create_app
 from app.db import get_connection, init_db
 from app.search import parse_search_params, search_books
 from app.seed import seed_books
@@ -90,3 +91,19 @@ def test_search_books_filters_sorts_and_paginates() -> None:
     assert len(result["items"]) == 2
     assert result["items"][0]["rating"] >= result["items"][1]["rating"]
     assert all(b["genre"] == "Technology" and b["available"] for b in result["items"])
+
+
+def test_search_endpoint_returns_matching_books_and_400_on_bad_params() -> None:
+    app = create_app(":memory:")
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    ok_resp = client.get("/books/search?q=Author+Eight&year_min=2023&sort=year&order=desc")
+    assert ok_resp.status_code == 200
+    data = ok_resp.get_json()
+    assert data["total"] == 3
+    assert all(item["author"] == "Author Eight" and item["year"] >= 2023 for item in data["items"])
+
+    bad_resp = client.get("/books/search?sort=drop_table")
+    assert bad_resp.status_code == 400
+    assert "error" in bad_resp.get_json()

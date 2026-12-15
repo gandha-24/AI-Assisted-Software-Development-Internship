@@ -4,9 +4,10 @@ from pathlib import Path
 import sqlite3
 from typing import Any
 
-from flask import Flask, Response, jsonify, render_template
+from flask import Flask, Response, jsonify, render_template, request
 
 from app.db import DEFAULT_DB_PATH, get_connection, init_db
+from app.search import parse_search_params, search_books
 from app.seed import seed_books
 
 
@@ -43,6 +44,15 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH) -> Flask:
         """Return all books in the catalogue."""
         rows = conn.execute("SELECT * FROM books ORDER BY id ASC").fetchall()
         return jsonify({"books": [row_to_dict(r) for r in rows]}), 200
+
+    @app.get("/books/search")
+    def search_books_endpoint() -> tuple[Response, int]:
+        """Search and filter books using validated query parameters."""
+        try:
+            params = parse_search_params(request.args)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+        return jsonify(search_books(conn, params)), 200
 
     @app.get("/books/<int:book_id>")
     def get_book(book_id: int) -> tuple[Response, int]:

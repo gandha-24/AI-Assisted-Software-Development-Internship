@@ -1,0 +1,140 @@
+commit 614979a2a5454f798eca338ee7fc296d0c3e54c9
+Author: Gandha-24 <gandhaswaroopan@gmail.com>
+Date:   Tue Dec 15 19:33:38 2026 +0530
+
+    Task 13: Implement parameterised book search query and pagination
+
+diff --git a/Task_13_Build_a_full_feature_with_an_agent/app/search.py b/Task_13_Build_a_full_feature_with_an_agent/app/search.py
+index 477941c..437d0b6 100644
+--- a/Task_13_Build_a_full_feature_with_an_agent/app/search.py
++++ b/Task_13_Build_a_full_feature_with_an_agent/app/search.py
+@@ -2,7 +2,8 @@
+ 
+ from dataclasses import dataclass
+ import math
+-from typing import Mapping
++import sqlite3
++from typing import Any, Mapping
+ 
+ ALLOWED_SORT_COLUMNS: dict[str, str] = {
+     "title": "title",
+@@ -121,3 +122,76 @@ def parse_search_params(args: Mapping[str, str]) -> SearchParams:
+         page=page,
+         page_size=page_size,
+     )
++
++
++def search_books(conn: sqlite3.Connection, params: SearchParams) -> dict[str, Any]:
++    """Run a parameterised filtered, sorted, and paginated query against books."""
++    conditions: list[str] = []
++    values: list[Any] = []
++
++    if params.q:
++        pattern = f"%{params.q.lower()}%"
++        conditions.append("(LOWER(title) LIKE ? OR LOWER(author) LIKE ?)")
++        values.extend([pattern, pattern])
++
++    if params.genre:
++        conditions.append("LOWER(genre) = ?")
++        values.append(params.genre.lower())
++
++    if params.year_min is not None:
++        conditions.append("year >= ?")
++        values.append(params.year_min)
++
++    if params.year_max is not None:
++        conditions.append("year <= ?")
++        values.append(params.year_max)
++
++    if params.min_rating is not None:
++        conditions.append("rating >= ?")
++        values.append(params.min_rating)
++
++    if params.available is not None:
++        conditions.append("available = ?")
++        values.append(1 if params.available else 0)
++
++    where_clause = f"WHERE {' AND '.join(conditions)}" if conditions else ""
++    sort_col = ALLOWED_SORT_COLUMNS[params.sort]
++    sort_dir = ALLOWED_ORDERS[params.order]
++
++    total = conn.execute(
++        f"SELECT COUNT(*) FROM books {where_clause}",
++        values,
++    ).fetchone()[0]
++
++    offset = (params.page - 1) * params.page_size
++    rows = conn.execute(
++        f"""
++        SELECT id, title, author, genre, year, rating, available
++        FROM books
++        {where_clause}
++        ORDER BY {sort_col} {sort_dir}, id ASC
++        LIMIT ? OFFSET ?
++        """,
++        [*values, params.page_size, offset],
++    ).fetchall()
++
++    items = [
++        {
++            "id": row["id"],
++            "title": row["title"],
++            "author": row["author"],
++            "genre": row["genre"],
++            "year": row["year"],
++            "rating": row["rating"],
++            "available": bool(row["available"]),
++        }
++        for row in rows
++    ]
++    total_pages = math.ceil(total / params.page_size) if total > 0 else 0
++    return {
++        "items": items,
++        "total": total,
++        "page": params.page,
++        "page_size": params.page_size,
++        "total_pages": total_pages,
++    }
+diff --git a/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py b/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
+index 8629765..5ea30fc 100644
+--- a/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
++++ b/Task_13_Build_a_full_feature_with_an_agent/tests/test_search.py
+@@ -7,7 +7,9 @@ import pytest
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ 
+-from app.search import parse_search_params
++from app.db import get_connection, init_db
++from app.search import parse_search_params, search_books
++from app.seed import seed_books
+ 
+ 
+ def test_parse_search_params_defaults() -> None:
+@@ -64,3 +66,27 @@ def test_parse_search_params_valid_values() -> None:
+ def test_parse_search_params_rejects_invalid_inputs(bad_args) -> None:
+     with pytest.raises(ValueError):
+         parse_search_params(bad_args)
++
++
++def test_search_books_filters_sorts_and_paginates() -> None:
++    conn = get_connection(":memory:")
++    init_db(conn)
++    seed_books(conn)
++
++    params = parse_search_params(
++        {
++            "genre": "technology",
++            "available": "true",
++            "min_rating": "4.5",
++            "sort": "rating",
++            "order": "desc",
++            "page": "1",
++            "page_size": "2",
++        }
++    )
++    result = search_books(conn, params)
++    assert result["total"] == 5
++    assert result["total_pages"] == 3
++    assert len(result["items"]) == 2
++    assert result["items"][0]["rating"] >= result["items"][1]["rating"]
++    assert all(b["genre"] == "Technology" and b["available"] for b in result["items"])
