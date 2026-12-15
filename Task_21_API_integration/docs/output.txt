@@ -1,0 +1,33 @@
+﻿=== pytest -v -m 'not live' ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_21_API_integration\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_21_API_integration
+configfile: pyproject.toml
+collecting ... collected 9 items / 1 deselected / 8 selected
+
+tests/test_client.py::test_get_current_weather_success PASSED            [ 12%]
+tests/test_client.py::test_city_not_found_raises PASSED                  [ 25%]
+tests/test_client.py::test_429_respects_retry_after_and_succeeds PASSED  [ 37%]
+tests/test_client.py::test_400_does_not_retry PASSED                     [ 50%]
+tests/test_client.py::test_503_exhausts_retries PASSED                   [ 62%]
+tests/test_client.py::test_malformed_json_raises_invalid_response PASSED [ 75%]
+tests/test_client.py::test_timeout_retries_then_raises_api_unavailable PASSED [ 87%]
+tests/test_no_secrets.py::test_no_hardcoded_secrets_in_python_sources PASSED [100%]
+
+======================= 8 passed, 1 deselected in 0.24s =======================
+
+=== pytest -v -m live ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_21_API_integration\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_21_API_integration
+configfile: pyproject.toml
+collecting ... collected 9 items / 8 deselected / 1 selected
+
+tests/test_live_smoke.py::test_live_open_meteo_london PASSED             [100%]
+
+======================= 1 passed, 8 deselected in 2.21s =======================
+
+=== python weather_cli.py London ===
+London (United Kingdom) [51.51, -0.13]: 13.7 C, wind 16.6 km/h, code 3
