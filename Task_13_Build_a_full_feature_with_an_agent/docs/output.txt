@@ -1,0 +1,96 @@
+=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_13_Build_a_full_feature_with_an_agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_13_Build_a_full_feature_with_an_agent
+collecting ... collected 20 items
+
+tests/test_baseline.py::test_list_books_returns_40_seeded_books PASSED   [  5%]
+tests/test_baseline.py::test_get_book_by_id_and_not_found PASSED         [ 10%]
+tests/test_baseline.py::test_index_renders_html_catalogue PASSED         [ 15%]
+tests/test_search.py::test_parse_search_params_defaults PASSED           [ 20%]
+tests/test_search.py::test_parse_search_params_valid_values PASSED       [ 25%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args0] PASSED [ 30%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args1] PASSED [ 35%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args2] PASSED [ 40%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args3] PASSED [ 45%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args4] PASSED [ 50%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args5] PASSED [ 55%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args6] PASSED [ 60%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args7] PASSED [ 65%]
+tests/test_search.py::test_parse_search_params_rejects_invalid_inputs[bad_args8] PASSED [ 70%]
+tests/test_search.py::test_search_books_filters_sorts_and_paginates PASSED [ 75%]
+tests/test_search.py::test_search_endpoint_returns_matching_books_and_400_on_bad_params PASSED [ 80%]
+tests/test_search.py::test_search_endpoint_sql_injection_payloads_treated_as_literal PASSED [ 85%]
+tests/test_search.py::test_search_endpoint_available_false_year_max_and_page_beyond_end PASSED [ 90%]
+tests/test_search.py::test_index_contains_search_filter_controls_wired_to_api PASSED [ 95%]
+tests/test_search.py::test_search_escapes_like_wildcards PASSED          [100%]
+
+============================= 20 passed in 0.21s ==============================
+
+=== python -m app.seed ===
+Seeded 40 new book(s). Total books in catalogue: 40.
+
+=== GET /books/search?genre=Technology&min_rating=4.5&sort=rating&order=desc ===
+{
+    "items":  [
+                  {
+                      "author":  "Author Fourteen",
+                      "available":  true,
+                      "genre":  "Technology",
+                      "id":  14,
+                      "rating":  4.9,
+                      "title":  "Debugging Without Panic",
+                      "year":  2025
+                  },
+                  {
+                      "author":  "Author Eight",
+                      "available":  true,
+                      "genre":  "Technology",
+                      "id":  8,
+                      "rating":  4.8,
+                      "title":  "Clean Queries Daily",
+                      "year":  2024
+                  },
+                  {
+                      "author":  "Author Fourteen",
+                      "available":  true,
+                      "genre":  "Technology",
+                      "id":  38,
+                      "rating":  4.8,
+                      "title":  "Code Reviews That Teach",
+                      "year":  2025
+                  },
+                  {
+                      "author":  "Author Eight",
+                      "available":  true,
+                      "genre":  "Technology",
+                      "id":  22,
+                      "rating":  4.7,
+                      "title":  "Practical Python Workflows",
+                      "year":  2024
+                  },
+                  {
+                      "author":  "Author Eight",
+                      "available":  false,
+                      "genre":  "Technology",
+                      "id":  31,
+                      "rating":  4.6,
+                      "title":  "Small Tables, Fast Apps",
+                      "year":  2023
+                  },
+                  {
+                      "author":  "Author Three",
+                      "available":  true,
+                      "genre":  "Technology",
+                      "id":  3,
+                      "rating":  4.5,
+                      "title":  "Patterns in Plain Sight",
+                      "year":  2023
+                  }
+              ],
+    "page":  1,
+    "page_size":  10,
+    "total":  6,
+    "total_pages":  1
+}
