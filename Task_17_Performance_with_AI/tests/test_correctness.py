@@ -68,7 +68,9 @@ def check_top_k_pairs_impl(fn) -> None:
         ([1, 2, 3], 0, 5),
     ]
     for nums, target, k in edge_cases:
-        assert fn(list(nums), target, k) == slow_functions.top_k_pairs_sum(list(nums), target, k)
+        assert fn(list(nums), target, k) == slow_functions.top_k_pairs_sum(
+            list(nums), target, k
+        ), f"Failed on edge ({nums}, {target}, {k})"
 
     rng = random.Random(303)
     for _ in range(200):
@@ -76,7 +78,9 @@ def check_top_k_pairs_impl(fn) -> None:
         nums = [rng.randint(-50, 50) for _ in range(size)]
         target = rng.randint(-60, 60)
         k = rng.randint(1, 7)
-        assert fn(list(nums), target, k) == slow_functions.top_k_pairs_sum(list(nums), target, k)
+        assert fn(list(nums), target, k) == slow_functions.top_k_pairs_sum(
+            list(nums), target, k
+        ), f"Failed on ({nums}, {target}, {k})"
 
 
 def test_slow_baseline_edge_cases_sanity() -> None:

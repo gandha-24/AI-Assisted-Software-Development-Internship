@@ -66,9 +66,26 @@ def main() -> None:
                 checker(fn)
                 corr = "PASS"
             except AssertionError as exc:
-                corr = f"FAIL: {str(exc).splitlines()[0]}"
+                msg = str(exc).splitlines()[0] if str(exc) else "AssertionError"
+                corr = f"FAIL: {msg}"
 
-        med_s, peak_kb = measure_median_and_memory(fn, *args, reps=reps)
+        if cname == "c03_dup_lru_cache":
+            # Measure realistic cold-cache time instead of hitting the same cached list 7 times.
+            import statistics, time, tracemalloc
+            timings = []
+            for _ in range(reps):
+                c03_dup_lru_cache._cached_find.cache_clear()
+                t0 = time.perf_counter()
+                fn(*args)
+                timings.append(time.perf_counter() - t0)
+            c03_dup_lru_cache._cached_find.cache_clear()
+            tracemalloc.start()
+            fn(*args)
+            _, peak_bytes = tracemalloc.get_traced_memory()
+            tracemalloc.stop()
+            med_s, peak_kb = statistics.median(timings), peak_bytes / 1024.0
+        else:
+            med_s, peak_kb = measure_median_and_memory(fn, *args, reps=reps)
         speedup = base_s / med_s if med_s > 0 else float("inf")
         print(
             f"{cname:30s} | {corr:38s} | base={base_s:.6f}s ({base_kb:.1f}KB) | cand={med_s:.6f}s ({peak_kb:.1f}KB) | speedup={speedup:.2f}x"
