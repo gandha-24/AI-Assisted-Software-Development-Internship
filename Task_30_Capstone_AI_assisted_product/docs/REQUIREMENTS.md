@@ -1,10 +1,11 @@
-# Capstone Requirements
+# Campus Lost and Found — Requirements
 
-## Problem Statement
-TODO: Describe the user problem and target audience in 2-3 lines.
+## User Stories
+- **US-01:** As a student, I can register and log in so I can post and manage my own lost/found reports.
+- **US-02:** As a user, I can post a lost or found item with category, description, date, and location.
+- **US-03:** As a visitor or user, I can search and filter items by keyword, kind (`lost`/`found`), category, and status (`open`/`returned`).
+- **US-04:** As a post owner, I can edit, mark as returned, or delete only my own posts.
 
-## Core Features
-TODO: List MVP features and acceptance criteria.
-
-## Non-Functional & Security Goals
-TODO: Define auth, validation, and test coverage targets.
+## Scope & Non-Goals
+- **In scope:** Session auth, CSRF protection, parameterized SQLite storage, responsive HTML UI, `/health` endpoint.
+- **Non-goals:** Image uploads, real-time chat, or email notifications (out of scope for MVP).
