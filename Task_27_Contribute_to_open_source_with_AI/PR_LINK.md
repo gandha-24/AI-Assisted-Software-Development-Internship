@@ -1,6 +1,7 @@
 # Pull Request Record
 
-- **PR link:** PENDING (needs human)
-- **Project name:** TODO (fill after you do it)
-- **Issue link:** TODO (fill after you do it)
-- **AI-policy summary:** TODO (fill after you do it)
+- **Status:** PENDING (needs human — no PR submitted yet)
+- **Target Repository:** PENDING (choose from `CANDIDATE_ISSUES.md`)
+- **Issue URL:** PENDING
+- **PR URL:** PENDING (paste real GitHub PR link after opening)
+- **AI-Policy Followed:** PENDING (state how AI disclosure was included)
