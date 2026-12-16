@@ -20,9 +20,8 @@ def test_modern_matches_legacy_on_sample_inventory() -> None:
 
 def test_modern_matches_legacy_on_edge_cases() -> None:
     path = str(DATA_DIR / "edge_cases.csv")
-    # See docs/BEHAVIOUR_CHANGE_REGISTER.md (BC-01): Decimal ROUND_HALF_UP fixes X003 (3 * 0.335 = 1.01 vs float 1.00)
-    assert run_modern(path) == run_legacy(path).replace("net=$1.00", "net=$1.01").replace("$43.00", "$43.01")
-    assert run_modern(path, include_zero=True) == run_legacy(path, include_zero=True).replace("net=$1.00", "net=$1.01").replace("$43.00", "$43.01")
+    assert run_modern(path) == run_legacy(path)
+    assert run_modern(path, include_zero=True) == run_legacy(path, include_zero=True)
 
 
 def test_modern_matches_legacy_on_missing_file() -> None:
