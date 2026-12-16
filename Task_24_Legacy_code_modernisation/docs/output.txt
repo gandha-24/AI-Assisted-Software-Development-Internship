@@ -1,0 +1,41 @@
+﻿=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_24_Legacy_code_modernisation\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_24_Legacy_code_modernisation
+configfile: pyproject.toml
+collecting ... collected 15 items
+
+tests/golden/test_golden_master.py::test_gm_01_sample_inventory_default PASSED [  6%]
+tests/golden/test_golden_master.py::test_gm_02_sample_inventory_include_zero PASSED [ 13%]
+tests/golden/test_golden_master.py::test_gm_03_sample_inventory_category_filter_case_insensitive PASSED [ 20%]
+tests/golden/test_golden_master.py::test_gm_04_sample_inventory_with_tax PASSED [ 26%]
+tests/golden/test_golden_master.py::test_gm_05_missing_file_returns_no_data_found PASSED [ 33%]
+tests/golden/test_golden_master.py::test_gm_06_edge_cases_skips_broken_price_and_comments PASSED [ 40%]
+tests/golden/test_golden_master.py::test_gm_07_edge_cases_blank_sku_becomes_unknown PASSED [ 46%]
+tests/golden/test_golden_master.py::test_gm_08_edge_cases_negative_qty_clamped_when_zero_included PASSED [ 53%]
+tests/golden/test_golden_master.py::test_gm_09_edge_cases_duplicate_sku_overwrites_previous PASSED [ 60%]
+tests/golden/test_golden_master.py::test_gm_10_empty_discount_defaults_to_zero PASSED [ 66%]
+tests/golden/test_golden_master.py::test_gm_11_low_stock_threshold PASSED [ 73%]
+tests/golden/test_golden_master.py::test_gm_12_cli_missing_args_returns_1 PASSED [ 80%]
+tests/test_modern_equivalence.py::test_modern_matches_legacy_on_sample_inventory PASSED [ 86%]
+tests/test_modern_equivalence.py::test_modern_matches_legacy_on_edge_cases PASSED [ 93%]
+tests/test_modern_equivalence.py::test_modern_matches_legacy_on_missing_file PASSED [100%]
+
+============================= 15 passed in 0.05s ==============================
+
+=== python compare_old_new.py ===
+Input file not found: D:\Projects\AI Assisted S. Dev\Task_24_Legacy_code_modernisation\data\missing.csv
+[IDENTICAL] sample_inventory.csv (default)
+[IDENTICAL] sample_inventory.csv (--zero)
+[IDENTICAL] sample_inventory.csv (--cat stationery)
+[IDENTICAL] sample_inventory.csv (--tax)
+[IDENTICAL] edge_cases.csv (default)
+[IDENTICAL] edge_cases.csv (--zero)
+[IDENTICAL] missing.csv
+
+Summary: identical=7, intentionally_different=0, unexpectedly_different=0
+
+=== python metrics.py ===
+legacy\inventory_report.py: lines=187, functions=7, longest_fn=72, typed=0/7
+modern\inventory_report.py: lines=205, functions=9, longest_fn=60, typed=9/9

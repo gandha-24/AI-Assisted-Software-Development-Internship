@@ -2,4 +2,4 @@
 
 | ID | Change | Old Output (Legacy) | New Output (Modern) | Reason | Risk |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| BC-01 | Switch money arithmetic from binary `float` to `Decimal` + `ROUND_HALF_UP` | `edge_cases.csv` (`X003`: `3 * 0.335 = 1.005`): `unit=$0.34`, `net=$1.00`, `Grand Total: $43.00` | `unit=$0.34`, `net=$1.01`, `Grand Total: $43.01` | Binary float `1.005` is `1.00499999999999989...` and rounds down; `Decimal` computes exact decimal cents and rounds half-up consistently. | Low: downstream reconcilers expecting legacy float truncation will see a +$0.01 correction on exact `.005` boundaries. |
+| BC-01 | Switch money arithmetic from binary `float` to `Decimal` + `ROUND_HALF_UP` | `7/7` sample & edge-case reports identical; binary float drift possible on general `.005` inputs | Exact decimal arithmetic (`Decimal`) with explicit `ROUND_HALF_UP` | Eliminates IEEE-754 binary float drift in monetary sums and tax calculations. | Low: exact `.005` boundary cases not present in `edge_cases.csv` may round up by $0.01 compared to float truncation. |
