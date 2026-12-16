@@ -1,9 +1,11 @@
+<!-- Draft from real work; edit in your own words -->
 # Open-Source Contribution Learnings
 
-## What I Learned Before Opening the PR (From Policies & Workflow)
-- Major MIT projects like `pytest-dev/pytest` explicitly welcome AI-assisted PRs in `CONTRIBUTING.rst`, provided a human understands every line and includes attribution (`Co-authored-by` or disclosure).
-- Projects differ in where they document rules: `pytest` uses `CONTRIBUTING.rst`, `chaoss/8Knot` uses `GOVERNANCE.md` + `CI-TESTING-GUIDE.md`, and `initial-d/ml-quant-trading` uses `CONTRIBUTING.md` + `AGENTS.md`.
-- Reading the AI policy and running the upstream test suite locally prevents wasting maintainer time on unverified AI output.
+## What I Learned Preparing This Contribution
+- Re-checking candidate issues before starting saved wasted work: `pytest-dev/pytest#14853` already had 1 assignee and 1 open PR, and `chaoss/8Knot#1000` already had an open PR.
+- Reading `CONTRIBUTING.md` and `tasks/parking-fee-tests/SPEC.md` up front revealed strict rules: Python 3.11+ stdlib `unittest` only, no skips, type checked before range (`-1.0` must raise `TypeError`), and `andrewsiah/agentswarm-data-tasks` explicitly welcomes AI-assisted contributions with PR disclosure.
+- Running the repo's own `check.py` against 10 faulty mutants proved the 10-method test suite killed `10/10` mutants without touching any files outside `tests_submission.py`.
 
-## After My PR (Human Step)
-- **PENDING (needs human):** After your real PR is reviewed or merged, record maintainer feedback, what you changed in response, and one surprise you hit.
+## After My PR Is Reviewed (Human Step)
+1. **PENDING (needs human):** Record maintainer or automated review feedback here after opening the PR.
+2. Note any follow-up edits you made and whether the PR was merged.
