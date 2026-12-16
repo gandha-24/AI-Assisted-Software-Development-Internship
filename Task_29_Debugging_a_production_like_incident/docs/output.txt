@@ -1,0 +1,24 @@
+﻿=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_29_Debugging_a_production_like_incident\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_29_Debugging_a_production_like_incident
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/test_empty_orders.py::test_empty_orders_returns_zero_without_crashing PASSED [ 33%]
+tests/test_empty_orders.py::test_non_empty_orders_average PASSED         [ 66%]
+tests/test_empty_orders.py::test_analyze_sample_log PASSED               [100%]
+
+============================== 3 passed in 0.02s ==============================
+
+=== python app.py (fixed) ===
+100.0
+0.0
+
+=== python analyze_log.py sample_app.log ===
+Log file: sample_app.log
+Level counts: {'INFO': 9, 'ERROR': 5, 'WARNING': 1}
+Error count: 5
+First error time: 2026-11-10 09:12:03,016
+Last error time: 2026-11-10 09:12:03,016
