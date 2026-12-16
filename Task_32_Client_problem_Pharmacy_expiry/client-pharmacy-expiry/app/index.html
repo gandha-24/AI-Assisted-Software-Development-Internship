@@ -2,30 +2,107 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Pharmacy Near-Expiry Board (Made-up Sample)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacy Near-Expiry &amp; Cold-Chain Board</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }
-    table { border-collapse: collapse; width: 100%; background: #fff; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 16px; background: #f8fafc; color: #0f172a; }
+    h1, h2 { margin-bottom: 8px; }
+    .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 16px; }
+    .fridges { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .fridge { padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #dcfce7; }
+    .fridge.alert { background: #fee2e2; border-color: #b91c1c; font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; background: #fff; min-width: 560px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
     th { background: #1e293b; color: #fff; }
-    .urgent { background: #fee2e2; font-weight: bold; }
+    tr.red { background: #fee2e2; }
+    tr.amber { background: #fef3c7; }
+    .btn { background: #1d4ed8; color: #fff; border: none; border-radius: 4px; padding: 6px 10px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .wa { background: #15803d; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <h1>Near-Expiry Stock Board (Sample Data)</h1>
-  <p>Cold-chain status: <strong>Store 2 Fridge OK (4.2 C)</strong> | Weekly WhatsApp report ready.</p>
-  <table>
-    <thead>
-      <tr><th>Store</th><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Action</th></tr>
-    </thead>
-    <tbody>
-      <tr class="urgent"><td>Store 2 - North</td><td>Insulin Glargine</td><td>C219</td><td>2027-01-05</td><td>12</td><td><button>Request Transfer</button></td></tr>
-      <tr class="urgent"><td>Store 1 - Main</td><td>Amoxicillin 500mg</td><td>B104</td><td>2027-01-10</td><td>45</td><td><button>Request Transfer</button></td></tr>
-      <tr><td>Store 5 - South</td><td>Cetirizine 10mg</td><td>Z901</td><td>2027-01-18</td><td>60</td><td><button>Request Transfer</button></td></tr>
-      <tr><td>Store 3 - East</td><td>Paracetamol 650mg</td><td>P882</td><td>2027-01-22</td><td>120</td><td><button>Request Transfer</button></td></tr>
-      <tr><td>Store 4 - West</td><td>Azithromycin 250mg</td><td>A410</td><td>2027-02-02</td><td>30</td><td><button>Request Transfer</button></td></tr>
-      <tr><td>Store 1 - Main</td><td>Metformin 500mg</td><td>M330</td><td>2027-02-14</td><td>80</td><td><button>Request Transfer</button></td></tr>
-    </tbody>
-  </table>
+  <h1>Pharmacy Near-Expiry &amp; Cold-Chain Board</h1>
+  <section class="panel" aria-label="Cold-chain monitor">
+    <h2>Cold-Chain Fridges</h2>
+    <div id="fridges" class="fridges"></div>
+    <a id="wa-link" class="btn wa" target="_blank" rel="noopener">Send Weekly &amp; Fridge Alert on WhatsApp</a>
+  </section>
+
+  <section class="panel">
+    <h2>Near-Expiry Stock</h2>
+    <label for="csv-input">Load Billing CSV: </label>
+    <input id="csv-input" type="file" accept=".csv">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Store</th><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Days Left</th><th>Qty</th><th>Action</th></tr></thead>
+        <tbody id="stock-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Transfer Requests</h2>
+    <ul id="transfers"><li>No transfer requests yet.</li></ul>
+  </section>
+
+  <script>
+    const BUILTIN_CSV = `store,medicine,batch,expiry_date,quantity
+Store 1 - Main,Amoxicillin 500mg,B104,2027-01-10,45
+Store 2 - North,Insulin Glargine,C219,2027-01-05,12
+Store 3 - East,Paracetamol 650mg,P882,2027-01-22,120
+Store 4 - West,Azithromycin 250mg,A410,2027-02-02,30
+Store 5 - South,Cetirizine 10mg,Z901,2027-01-18,60
+Store 1 - Main,Metformin 500mg,M330,2027-02-14,80`;
+    const FRIDGES = [
+      { store: "Store 1 - Main", tempC: 4.1 },
+      { store: "Store 2 - North", tempC: 9.4 },
+      { store: "Store 3 - East", tempC: 5.0 }
+    ];
+    const REF_TODAY = new Date("2026-12-16T00:00:00Z");
+    const transfers = [];
+
+    function renderFridges() {
+      const box = document.getElementById("fridges");
+      const alerts = [];
+      box.innerHTML = FRIDGES.map(f => {
+        const hot = f.tempC > 8;
+        if (hot) alerts.push(`${f.store}: ${f.tempC} C`);
+        return `<div class="fridge ${hot ? "alert" : ""}">${f.store}<br>${f.tempC} C ${hot ? "(ALERT > 8 C)" : "(OK)"}</div>`;
+      }).join("");
+      const msg = `Weekly Pharmacy Alert: ${alerts.length ? "Cold-chain ALERT " + alerts.join(", ") : "Fridges OK"}. Check near-expiry board.`;
+      document.getElementById("wa-link").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    }
+
+    function parseAndRender(csvText) {
+      const lines = csvText.trim().split(/\r?\n/).slice(1);
+      const tbody = document.getElementById("stock-body");
+      tbody.innerHTML = "";
+      lines.forEach(line => {
+        const [store, med, batch, exp, qty] = line.split(",").map(s => (s || "").trim());
+        if (!store) return;
+        const days = Math.ceil((new Date(exp + "T00:00:00Z") - REF_TODAY) / 86400000);
+        const cls = days < 30 ? "red" : (days <= 60 ? "amber" : "");
+        const tr = document.createElement("tr");
+        tr.className = cls;
+        tr.innerHTML = `<td>${store}</td><td>${med}</td><td>${batch}</td><td>${exp}</td><td>${days}</td><td>${qty}</td><td><button class="btn">Request transfer</button></td>`;
+        tr.querySelector("button").onclick = () => {
+          transfers.push(`Transfer ${qty}x ${med} (${batch}) from ${store} (exp ${exp})`);
+          document.getElementById("transfers").innerHTML = transfers.map(t => `<li>${t}</li>`).join("");
+        };
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("csv-input").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      file.text().then(parseAndRender);
+    });
+
+    renderFridges();
+    parseAndRender(BUILTIN_CSV);
+  </script>
 </body>
 </html>
