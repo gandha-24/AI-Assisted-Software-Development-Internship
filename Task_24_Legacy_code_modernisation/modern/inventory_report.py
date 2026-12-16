@@ -1,133 +1,182 @@
-"""Modernized inventory report (Step 1: pathlib, with-blocks, csv, argparse)."""
+"""Modernized inventory report (Step 2: dataclasses, type hints, f-strings, logging, no globals)."""
+
+from __future__ import annotations
 
 import argparse
 import csv
+import logging
 import sys
+from dataclasses import dataclass
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 REPORT_TITLE = "INVENTORY VALUATION REPORT"
 TAX_RATE = 0.08
 LOW_STOCK_LIMIT = 5
-LAST_STATS = {}
 
 
-def load_raw_lines(filepath):
+@dataclass(frozen=True)
+class InventoryItem:
+    """Single parsed inventory record."""
+
+    sku: str
+    name: str
+    category: str
+    qty: int
+    unit_price: float
+    discount_pct: float
+    net_value: float
+
+
+@dataclass
+class CategorySummary:
+    """Aggregated totals for a single category."""
+
+    count: int = 0
+    units: int = 0
+    value: float = 0.0
+
+
+def load_raw_lines(filepath: str | Path) -> list[str]:
+    """Read lines from a CSV file, or return an empty list if missing."""
     path = Path(filepath)
     if not path.exists():
+        logger.warning("Input file not found: %s", path)
         return []
     with path.open("r", encoding="utf-8") as handle:
         return handle.readlines()
 
 
-def parse_and_build(lines, cat_filter, include_zero, apply_tax):
-    global LAST_STATS
-    items = []
+def parse_and_build(
+    lines: list[str],
+    cat_filter: str = "",
+    include_zero: bool = False,
+    apply_tax: bool = False,
+) -> tuple[list[InventoryItem], int]:
+    """Parse inventory lines and return (items, skipped_count)."""
+    items: list[InventoryItem] = []
     skipped = 0
-    seen = {}
+    seen: dict[str, int] = {}
+
     for idx_line, raw_line in enumerate(lines, start=1):
         raw = raw_line.strip()
-        if raw == "" or raw.startswith("#"):
+        if not raw or raw.startswith("#"):
             continue
         if idx_line == 1 and raw.lower().startswith("sku,"):
             continue
         parts = next(csv.reader([raw]))
         if len(parts) < 6:
             skipped += 1
+            logger.debug("Line %d skipped: fewer than 6 columns", idx_line)
             continue
         try:
-            sku = parts[0].strip()
+            sku = parts[0].strip() or "UNKNOWN"
             name = parts[1].strip()
-            cat = parts[2].strip()
-            qty = int(parts[3].strip())
+            category = parts[2].strip()
+            qty = max(0, int(parts[3].strip()))
             price = float(parts[4].strip())
             disc_raw = parts[5].strip()
-            disc = 0.0 if disc_raw == "" else float(disc_raw)
-            if sku == "":
-                sku = "UNKNOWN"
-            if qty < 0:
-                qty = 0
-            if not include_zero and qty == 0:
-                continue
-            if cat_filter != "" and cat.lower() != cat_filter.lower():
-                continue
-            net = qty * price * (1.0 - disc / 100.0)
-            if apply_tax:
-                net = net * (1.0 + TAX_RATE)
-            row = {
-                "sku": sku,
-                "name": name,
-                "cat": cat,
-                "qty": qty,
-                "price": price,
-                "disc": disc,
-                "net": net,
-            }
-            if sku in seen:
-                items[seen[sku]] = row
-            else:
-                seen[sku] = len(items)
-                items.append(row)
-        except (ValueError, IndexError):
+            discount_pct = 0.0 if disc_raw == "" else float(disc_raw)
+        except (ValueError, IndexError) as exc:
             skipped += 1
-    LAST_STATS = {"loaded": len(items), "skipped": skipped}
-    return items
+            logger.debug("Line %d skipped (%s)", idx_line, exc)
+            continue
+
+        if not include_zero and qty == 0:
+            continue
+        if cat_filter and category.lower() != cat_filter.lower():
+            continue
+
+        net = qty * price * (1.0 - discount_pct / 100.0)
+        if apply_tax:
+            net *= 1.0 + TAX_RATE
+
+        record = InventoryItem(
+            sku=sku,
+            name=name,
+            category=category,
+            qty=qty,
+            unit_price=price,
+            discount_pct=discount_pct,
+            net_value=net,
+        )
+        if sku in seen:
+            items[seen[sku]] = record
+        else:
+            seen[sku] = len(items)
+            items.append(record)
+
+    return items, skipped
 
 
-def summarize_categories(items):
-    cats = {}
-    for it in items:
-        c = it["cat"]
-        if c not in cats:
-            cats[c] = {"count": 0, "units": 0, "value": 0.0}
-        cats[c]["count"] += 1
-        cats[c]["units"] += it["qty"]
-        cats[c]["value"] += it["net"]
+def summarize_categories(items: list[InventoryItem]) -> dict[str, CategorySummary]:
+    """Group inventory items by category."""
+    cats: dict[str, CategorySummary] = {}
+    for item in items:
+        summary = cats.setdefault(item.category, CategorySummary())
+        summary.count += 1
+        summary.units += item.qty
+        summary.value += item.net_value
     return cats
 
 
-def find_low_stock(items):
-    return [it["sku"] for it in items if it["qty"] <= LOW_STOCK_LIMIT]
+def find_low_stock(items: list[InventoryItem]) -> list[str]:
+    """Return SKUs at or below LOW_STOCK_LIMIT."""
+    return [item.sku for item in items if item.qty <= LOW_STOCK_LIMIT]
 
 
-def format_report(items, cats, skipped):
-    out = []
-    out.append("=== %s ===" % REPORT_TITLE)
-    out.append("Items: %d | Skipped: %d" % (len(items), skipped))
-    out.append("-" * 50)
+def format_report(
+    items: list[InventoryItem],
+    cats: dict[str, CategorySummary],
+    skipped: int,
+) -> str:
+    """Render the formatted valuation report."""
+    out = [
+        f"=== {REPORT_TITLE} ===",
+        f"Items: {len(items)} | Skipped: {skipped}",
+        "-" * 50,
+    ]
     total_val = 0.0
     total_units = 0
-    for it in items:
-        total_val += it["net"]
-        total_units += it["qty"]
+    for item in items:
+        total_val += item.net_value
+        total_units += item.qty
         out.append(
-            "%s | %s (%s) | qty=%d | unit=$%.2f | disc=%.1f%% | net=$%.2f"
-            % (it["sku"], it["name"], it["cat"], it["qty"], it["price"], it["disc"], it["net"])
+            f"{item.sku} | {item.name} ({item.category}) | qty={item.qty} | "
+            f"unit=${item.unit_price:.2f} | disc={item.discount_pct:.1f}% | net=${item.net_value:.2f}"
         )
     out.append("-" * 50)
-    for c in sorted(cats.keys()):
-        d = cats[c]
+    for cat_name in sorted(cats):
+        d = cats[cat_name]
         out.append(
-            "Category %s: items=%d units=%d subtotal=$%.2f"
-            % (c, d["count"], d["units"], d["value"])
+            f"Category {cat_name}: items={d.count} units={d.units} subtotal=${d.value:.2f}"
         )
     low = find_low_stock(items)
     if low:
-        out.append("Low stock SKUs (<=%d): %s" % (LOW_STOCK_LIMIT, ", ".join(low)))
-    out.append("Total Units: %d" % total_units)
-    out.append("Grand Total: $%.2f" % total_val)
+        out.append(f"Low stock SKUs (<={LOW_STOCK_LIMIT}): {', '.join(low)}")
+    out.append(f"Total Units: {total_units}")
+    out.append(f"Grand Total: ${total_val:.2f}")
     return "\n".join(out)
 
 
-def run_modern(filepath, cat_filter="", include_zero=False, apply_tax=False):
+def run_modern(
+    filepath: str | Path,
+    cat_filter: str = "",
+    include_zero: bool = False,
+    apply_tax: bool = False,
+) -> str:
+    """Load, parse, summarize, and format an inventory report."""
     lines = load_raw_lines(filepath)
     if not lines:
-        return "NO DATA FOUND: %s" % filepath
-    items = parse_and_build(lines, cat_filter, include_zero, apply_tax)
+        return f"NO DATA FOUND: {filepath}"
+    items, skipped = parse_and_build(lines, cat_filter, include_zero, apply_tax)
     cats = summarize_categories(items)
-    return format_report(items, cats, LAST_STATS["skipped"])
+    return format_report(items, cats, skipped)
 
 
-def build_parser():
+def build_parser() -> argparse.ArgumentParser:
+    """Create CLI argument parser."""
     parser = argparse.ArgumentParser(description="Inventory valuation report")
     parser.add_argument("csv_path", help="Path to inventory CSV")
     parser.add_argument("--cat", default="", help="Filter by category")
@@ -136,7 +185,9 @@ def build_parser():
     return parser
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry point."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
     args = build_parser().parse_args(argv)
     print(run_modern(args.csv_path, args.cat, args.zero, args.tax))
     return 0
