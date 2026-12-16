@@ -1,0 +1,14 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_26_Team_AI_coding_guidelines\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_26_Team_AI_coding_guidelines
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_check_guidelines.py::test_valid_pr_with_disclosure_passes PASSED [ 20%]
+tests/test_check_guidelines.py::test_missing_disclosure_fails PASSED     [ 40%]
+tests/test_check_guidelines.py::test_secret_key_pattern_fails PASSED     [ 60%]
+tests/test_check_guidelines.py::test_github_token_pattern_fails PASSED   [ 80%]
+tests/test_check_guidelines.py::test_check_files_and_cli_exit_zero PASSED [100%]
+
+============================== 5 passed in 0.03s ==============================
