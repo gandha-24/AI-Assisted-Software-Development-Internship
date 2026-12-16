@@ -1,4 +1,18 @@
-﻿============================= test session starts =============================
+﻿=== python rank.py ===
+Top 10 Skills (from 5 verified India AI job postings):
+ 1. AWS: 4/5
+ 2. Python: 3/5
+ 3. SQL: 3/5
+ 4. RAG: 3/5
+ 5. JavaScript: 2/5
+ 6. LLM: 2/5
+ 7. AI Agents: 2/5
+ 8. CI/CD: 2/5
+ 9. Azure: 2/5
+10. FastAPI: 1/5
+
+=== trial_playwright pytest -v ===
+============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_31_Industry_check_2026\trial_playwright\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: D:\Projects\AI Assisted S. Dev\Task_31_Industry_check_2026\trial_playwright
@@ -7,4 +21,4 @@ collecting ... collected 1 item
 
 test_pharmacy_board.py::test_pharmacy_board_e2e_desktop_and_mobile PASSED [100%]
 
-============================== 1 passed in 0.73s ==============================
+============================== 1 passed in 0.90s ==============================
