@@ -1,0 +1,19 @@
+﻿=== Playwright E2E check on client-pharmacy-expiry/app/index.html ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_31_Industry_check_2026\trial_playwright\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_31_Industry_check_2026\trial_playwright
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+..\Task_31_Industry_check_2026\trial_playwright\test_pharmacy_board.py::test_pharmacy_board_e2e_desktop_and_mobile PASSED [100%]
+
+============================== 1 passed in 0.67s ==============================
+
+=== Screenshots captured ===
+desktop_1_board.png (63669 bytes)
+desktop_2_cold_chain.png (12949 bytes)
+desktop_3_transfers.png (65951 bytes)
+mobile_1_board.png (56559 bytes)
+mobile_2_cold_chain.png (13575 bytes)
+mobile_3_transfers.png (59410 bytes)
