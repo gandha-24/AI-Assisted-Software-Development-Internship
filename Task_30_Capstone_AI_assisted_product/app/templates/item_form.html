@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{% if item %}Edit Item{% else %}Report Item{% endif %} - Campus Lost and Found{% endblock %}
+{% block content %}
+<h1>{% if item %}Edit Item{% else %}Report Lost or Found Item{% endif %}</h1>
+<form method="post" class="card-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="kind">Type</label>
+  <select id="kind" name="kind">
+    <option value="lost" {% if item and item.kind == 'lost' %}selected{% endif %}>Lost</option>
+    <option value="found" {% if item and item.kind == 'found' %}selected{% endif %}>Found</option>
+  </select>
+  <label for="title">Title</label>
+  <input id="title" name="title" required maxlength="80" value="{{ item.title if item else '' }}">
+  <label for="category">Category</label>
+  <select id="category" name="category">
+    {% for c in ['electronics', 'books', 'id_card', 'accessories', 'other'] %}
+      <option value="{{ c }}" {% if item and item.category == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <label for="item_date">Date</label>
+  <input id="item_date" name="item_date" type="date" required value="{{ item.item_date if item else '' }}">
+  <label for="location">Location</label>
+  <input id="location" name="location" required maxlength="80" value="{{ item.location if item else '' }}">
+  <label for="description">Description</label>
+  <textarea id="description" name="description" required maxlength="400">{{ item.description if item else '' }}</textarea>
+  <button type="submit" class="btn-primary">{% if item %}Save Changes{% else %}Post Item{% endif %}</button>
+</form>
+{% endblock %}

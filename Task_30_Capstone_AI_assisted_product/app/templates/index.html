@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Lost &amp; Found Board</h1>
+<form method="get" class="filter-bar">
+  <input name="q" value="{{ q }}" placeholder="Search title, location...">
+  <select name="kind">
+    <option value="">All types</option>
+    <option value="lost" {% if kind == 'lost' %}selected{% endif %}>Lost</option>
+    <option value="found" {% if kind == 'found' %}selected{% endif %}>Found</option>
+  </select>
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in ['electronics', 'books', 'id_card', 'accessories', 'other'] %}
+      <option value="{{ c }}" {% if category == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <select name="status">
+    <option value="">All statuses</option>
+    <option value="open" {% if status == 'open' %}selected{% endif %}>Open</option>
+    <option value="returned" {% if status == 'returned' %}selected{% endif %}>Returned</option>
+  </select>
+  <button type="submit" class="btn-secondary">Filter</button>
+</form>
+
+{% if items %}
+  <div class="item-grid">
+    {% for it in items %}
+      <article class="item-card {% if it.status == 'returned' %}returned{% endif %}">
+        <div class="item-header">
+          <span class="badge {{ it.kind }}">{{ it.kind|upper }}</span>
+          <span class="badge">{{ it.status|upper }}</span>
+        </div>
+        <h2>{{ it.title }}</h2>
+        <p>{{ it.description }}</p>
+        <p class="meta">{{ it.category }} | {{ it.location }} | {{ it.item_date }} | by {{ it.username }}</p>
+        {% if session.get('user_id') == it.user_id %}
+          <div class="actions">
+            <a href="{{ url_for('items.edit_item', item_id=it.id) }}" class="btn-secondary">Edit</a>
+            {% if it.status == 'open' %}
+              <form method="post" action="{{ url_for('items.mark_returned', item_id=it.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn-primary">Mark Returned</button>
+              </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('items.delete_item', item_id=it.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No matching items found.</p>
+{% endif %}
+{% endblock %}
