@@ -1,0 +1,49 @@
+[
+  {
+    "name": "valid_basic",
+    "input": [{"name": " Alice Rao ", "email": "Alice@Example.COM ", "phone": "+91 (987) 654-3210"}],
+    "expected_valid_count": 1,
+    "expected_invalid_count": 0,
+    "expected_first_email": "alice@example.com",
+    "expected_first_phone": "+919876543210"
+  },
+  {
+    "name": "invalid_short_name",
+    "input": [{"name": "A", "email": "a@b.com", "phone": "9876543210"}],
+    "expected_valid_count": 0,
+    "expected_invalid_count": 1
+  },
+  {
+    "name": "invalid_name_digits",
+    "input": [{"name": "Bob 123", "email": "bob@example.com", "phone": "9876543210"}],
+    "expected_valid_count": 0,
+    "expected_invalid_count": 1
+  },
+  {
+    "name": "invalid_email",
+    "input": [{"name": "Cara Lee", "email": "cara@localhost", "phone": "9876543210"}],
+    "expected_valid_count": 0,
+    "expected_invalid_count": 1
+  },
+  {
+    "name": "duplicate_email_case_insensitive",
+    "input": [
+      {"name": "Dan", "email": "dan@example.com", "phone": "9876543210"},
+      {"name": "Dan Two", "email": "DAN@example.com", "phone": "9876543211"}
+    ],
+    "expected_valid_count": 1,
+    "expected_invalid_count": 1
+  },
+  {
+    "name": "invalid_phone_too_short",
+    "input": [{"name": "Eva", "email": "eva@example.com", "phone": "12345"}],
+    "expected_valid_count": 0,
+    "expected_invalid_count": 1
+  },
+  {
+    "name": "empty_batch",
+    "input": [],
+    "expected_valid_count": 0,
+    "expected_invalid_count": 0
+  }
+]
