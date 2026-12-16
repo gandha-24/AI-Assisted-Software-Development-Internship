@@ -1,0 +1,15 @@
+﻿=== python app.py (reproduction) ===
+100.0
+Traceback (most recent call last):
+  File "D:\Projects\AI Assisted S. Dev\Task_29_Debugging_a_production_like_incident\app.py", line 23, in <module>
+    print(average_order_value([]))
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\AI Assisted S. Dev\Task_29_Debugging_a_production_like_incident\app.py", line 16, in average_order_value
+    avg = total / len(orders)  # Deliberate ZeroDivisionError when orders == []
+          ~~~~~~^~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+=== app.log ===
+2026-12-16 11:43:30,518 INFO Calculating average for 2 orders
+2026-12-16 11:43:30,518 INFO Average order value: 100.00
+2026-12-16 11:43:30,518 INFO Calculating average for 0 orders
