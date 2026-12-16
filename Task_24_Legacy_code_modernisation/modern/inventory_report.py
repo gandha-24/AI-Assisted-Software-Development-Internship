@@ -7,13 +7,21 @@ import csv
 import logging
 import sys
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 REPORT_TITLE = "INVENTORY VALUATION REPORT"
-TAX_RATE = 0.08
+TAX_RATE = Decimal("0.08")
+HUNDRED = Decimal("100")
+CENT = Decimal("0.01")
 LOW_STOCK_LIMIT = 5
+
+
+def _fmt_money(amount: Decimal) -> str:
+    """Format a Decimal monetary amount to 2 decimal places (ROUND_HALF_UP)."""
+    return f"{amount.quantize(CENT, rounding=ROUND_HALF_UP):.2f}"
 
 
 @dataclass(frozen=True)
@@ -24,9 +32,9 @@ class InventoryItem:
     name: str
     category: str
     qty: int
-    unit_price: float
-    discount_pct: float
-    net_value: float
+    unit_price: Decimal
+    discount_pct: Decimal
+    net_value: Decimal
 
 
 @dataclass
@@ -35,7 +43,7 @@ class CategorySummary:
 
     count: int = 0
     units: int = 0
-    value: float = 0.0
+    value: Decimal = Decimal("0.00")
 
 
 def load_raw_lines(filepath: str | Path) -> list[str]:
@@ -75,10 +83,10 @@ def parse_and_build(
             name = parts[1].strip()
             category = parts[2].strip()
             qty = max(0, int(parts[3].strip()))
-            price = float(parts[4].strip())
+            price = Decimal(parts[4].strip())
             disc_raw = parts[5].strip()
-            discount_pct = 0.0 if disc_raw == "" else float(disc_raw)
-        except (ValueError, IndexError) as exc:
+            discount_pct = Decimal("0") if disc_raw == "" else Decimal(disc_raw)
+        except (ValueError, IndexError, InvalidOperation) as exc:
             skipped += 1
             logger.debug("Line %d skipped (%s)", idx_line, exc)
             continue
@@ -88,9 +96,9 @@ def parse_and_build(
         if cat_filter and category.lower() != cat_filter.lower():
             continue
 
-        net = qty * price * (1.0 - discount_pct / 100.0)
+        net = Decimal(qty) * price * (Decimal("1") - discount_pct / HUNDRED)
         if apply_tax:
-            net *= 1.0 + TAX_RATE
+            net *= Decimal("1") + TAX_RATE
 
         record = InventoryItem(
             sku=sku,
@@ -137,26 +145,26 @@ def format_report(
         f"Items: {len(items)} | Skipped: {skipped}",
         "-" * 50,
     ]
-    total_val = 0.0
+    total_val = Decimal("0.00")
     total_units = 0
     for item in items:
         total_val += item.net_value
         total_units += item.qty
         out.append(
             f"{item.sku} | {item.name} ({item.category}) | qty={item.qty} | "
-            f"unit=${item.unit_price:.2f} | disc={item.discount_pct:.1f}% | net=${item.net_value:.2f}"
+            f"unit=${_fmt_money(item.unit_price)} | disc={item.discount_pct:.1f}% | net=${_fmt_money(item.net_value)}"
         )
     out.append("-" * 50)
     for cat_name in sorted(cats):
         d = cats[cat_name]
         out.append(
-            f"Category {cat_name}: items={d.count} units={d.units} subtotal=${d.value:.2f}"
+            f"Category {cat_name}: items={d.count} units={d.units} subtotal=${_fmt_money(d.value)}"
         )
     low = find_low_stock(items)
     if low:
         out.append(f"Low stock SKUs (<={LOW_STOCK_LIMIT}): {', '.join(low)}")
     out.append(f"Total Units: {total_units}")
-    out.append(f"Grand Total: ${total_val:.2f}")
+    out.append(f"Grand Total: ${_fmt_money(total_val)}")
     return "\n".join(out)
 
 
