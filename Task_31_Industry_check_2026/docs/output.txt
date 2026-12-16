@@ -1,0 +1,10 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\AI Assisted S. Dev\Task_31_Industry_check_2026\trial_playwright\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\AI Assisted S. Dev\Task_31_Industry_check_2026\trial_playwright
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+test_pharmacy_board.py::test_pharmacy_board_e2e_desktop_and_mobile PASSED [100%]
+
+============================== 1 passed in 0.73s ==============================
