@@ -1,4 +1,4 @@
-﻿=== Candidate Re-Check (2026-12-16) ===
+=== Candidate Re-Check (2026-12-16) ===
 pytest-dev/pytest#14853 | state=open | assignees=1 | linked_open_prs=1 (skipped: already claimed)
 chaoss/8Knot#1000 | state=open | assignees=0 | linked_open_prs=1 (skipped: open PR exists)
 andrewsiah/agentswarm-data-tasks#300 | state=open | assignees=0 | linked_open_prs=0 | LIC=MIT | CONTRIBUTING.md=yes (SELECTED)
