@@ -1,6 +1,10 @@
-﻿=== Verified Candidates ===
-pytest-dev/pytest (MIT) -> https://github.com/pytest-dev/pytest/issues/14853
-chaoss/8Knot (MIT) -> https://github.com/chaoss/8Knot/issues/1000
-initial-d/ml-quant-trading (MIT) -> https://github.com/initial-d/ml-quant-trading/issues/7
+﻿=== Candidate Re-Check (2026-12-16) ===
+pytest-dev/pytest#14853 | state=open | assignees=1 | linked_open_prs=1 (skipped: already claimed)
+chaoss/8Knot#1000 | state=open | assignees=0 | linked_open_prs=1 (skipped: open PR exists)
+andrewsiah/agentswarm-data-tasks#300 | state=open | assignees=0 | linked_open_prs=0 | LIC=MIT | CONTRIBUTING.md=yes (SELECTED)
 
-=== pytest CONTRIBUTING.rst AI/LLM lines ===
+=== Local Contribution Verification ($env:TEMP\oss_work) ===
+Branch: fix/issue-300-parking-fee-tests (commit d639f61)
+Command: python tasks/parking-fee-tests/check.py --solution "$PWD/tasks/parking-fee-tests/tests_submission.py"
+Result: PASS parking-fee-tests: reference passed; 10/10 implementation mutants killed
+gh auth status: 'gh' CLI not installed on this machine
