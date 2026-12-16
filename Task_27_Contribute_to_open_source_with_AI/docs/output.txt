@@ -1,0 +1,6 @@
+﻿=== Verified Candidates ===
+pytest-dev/pytest (MIT) -> https://github.com/pytest-dev/pytest/issues/14853
+chaoss/8Knot (MIT) -> https://github.com/chaoss/8Knot/issues/1000
+initial-d/ml-quant-trading (MIT) -> https://github.com/initial-d/ml-quant-trading/issues/7
+
+=== pytest CONTRIBUTING.rst AI/LLM lines ===
